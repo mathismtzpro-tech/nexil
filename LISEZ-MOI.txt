@@ -1,0 +1,17 @@
+SITE NEXIL (bot) : à déposer à la racine du dépôt GitHub « nexil » (Vercel redéploie tout seul).
+
+Fichiers
+  index.html       le site (modules, commandes, démarrage, pages légales)
+  commands.json    commandes et modules, générés depuis le bot
+  annuaire.html    ton ancien site d'annuaire, inchangé (accessible sur /annuaire.html)
+  assets/          bannières (assets/banners) et logo (assets/logo.png : provisoire, remplace-le par ton vrai logo)
+  Le dossier sql/ de ton dépôt n'est pas touché.
+
+À régler une seule fois : le bloc CONFIG en haut du script de index.html
+  clientId : l'ID de l'application du bot (portail développeur Discord > General Information > Application ID)
+             -> active le bouton « Ajouter Nexil » avec les bonnes permissions
+  support  : le lien d'invitation de ton serveur support (laisse vide pour masquer le bouton)
+
+Mettre le site à jour quand le bot change
+  Dans le dossier du bot : python tools/export_commands.py ../nexil-site
+  Puis remplace index.html et commands.json dans le dépôt.

@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nexil – Annuaire de serveurs et bots Discord francophones</title>
+<title>Nexil – Le bot Discord de gestion simple et sérieux</title>
+<meta name="description" content="Nexil : accueil, règlement, modération, sécurité, logs, tickets et niveaux. Tout se configure dans Discord, module par module. Liste complète des commandes.">
+<meta property="og:title" content="Nexil – Le bot Discord de gestion simple et sérieux">
+<meta property="og:description" content="Accueil, modération, sécurité, logs, tickets, niveaux. Tout se règle dans Discord, rien ne s’active sans toi.">
+<meta property="og:image" content="https://nexil.vercel.app/assets/banners/presentation.png">
+<meta name="theme-color" content="#07060c">
+<link rel="icon" href="assets/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{--bg:#07060c;--s1:#0e0c17;--s2:#151225;--line:#241f3a;--tx:#ece9f7;--mut:#8f89aa;--p:#8b5cf6;--p2:#a78bfa;--pd:#5b32c4;--ok:#34d399;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -112,252 +118,227 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0;color:var
 .enc{border:1px solid #8b5cf644;background:#8b5cf61a;border-radius:16px;padding:10px 16px}.enc summary{cursor:pointer;font-weight:600;color:var(--p2)}.enc p{margin:8px 0 0;color:var(--tx)}
 .lgd h3{font-size:16px;margin:16px 0 4px}.lgd p,.lgd li{color:var(--mut);font-size:13.5px;margin:4px 0}.lgd ul{padding-left:18px;margin:4px 0}.lgd b{color:var(--tx)}
 mark{background:#fbbf2433;color:#fbbf24;border-radius:4px;padding:0 3px}
+
+/* ---- Nexil bot : ajouts ---- */
+.cb{padding-top:14px}
+.card.cm .cb{gap:8px}.card.cm{align-self:start}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ch h3{font-size:19px;word-break:break-all}
+.pm{border-radius:999px;font-size:11.5px;padding:3px 11px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.pm.st{color:#fbbf24;border-color:#fbbf2444;background:#fbbf2412}.pm.ad{color:var(--p2);border-color:#8b5cf666;background:#8b5cf61a}.pm.ev{color:var(--ok);border-color:#34d39944;background:#34d3991a}
+.us{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--p2);overflow-wrap:anywhere}
+.pl{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mut)}.pl b{color:var(--tx);font-weight:600}
+.step{padding:22px;display:flex;flex-direction:column;gap:10px}.step .n{width:34px;height:34px;border-radius:50% 50% 50% 14%;background:linear-gradient(135deg,var(--p2),var(--pd));display:grid;place-items:center;font:700 16px 'Space Grotesk',sans-serif;color:#fff}
+.step h3{font-size:18px}.step p{margin:0;color:var(--mut);font-size:14px}.step .btn{align-self:flex-start;margin-top:4px}
+.lst{margin:0;padding-left:18px;color:var(--mut);font-size:13.5px}.lst li{margin:4px 0}.lst b{color:var(--tx)}
+.cmdrow{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}.cmdrow:first-of-type{border-top:0}
+.cmdrow code{background:var(--bg);padding:2px 8px;border-radius:8px;color:var(--p2)}.cmdrow span{color:var(--mut);font-size:13px;flex:1}.cmdrow .btn{padding:6px 14px;font-size:12.5px}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}.cols div{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:9px 13px;font-size:13px;color:var(--mut)}
+.faq{display:flex;flex-direction:column;gap:10px;max-width:820px}.faq .enc summary{color:var(--tx)}
+.mod .ban.big{height:150px;margin:-20px -20px 0;border-radius:0}
+.hero.s .search,.hero.s .stats{display:none}
+.hide{display:none!important}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--p2),#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+
 </style>
 </head>
 <body>
 <div id="cd"></div><div id="cr"></div>
 <header><div class="wrap bar">
- <a class="logo" href="#"><i></i><span>Nexil</span></a>
- <nav class="tabs"><button class="tab on" data-k="server">Serveurs</button><button class="tab" data-k="bot">Bots</button><button class="tab" data-k="search">Recherches</button></nav>
+ <a class="logo" href="#modules"><i></i><span>Nexil</span></a>
+ <nav class="tabs"><button class="tab on" data-k="modules">Modules</button><button class="tab" data-k="commands">Commandes</button><button class="tab" data-k="start">Démarrer</button></nav>
  <button class="disc" id="disc">✦ Découverte</button>
  <div class="sp"></div>
- <button class="btn g" id="login">Connexion</button><button class="btn g" id="adm" hidden>Admin</button><button class="btn" id="add">Ajouter</button>
+ <button class="btn g" id="sup" hidden>Support</button><button class="btn" id="add">Ajouter Nexil</button>
 </div></header>
 
 <main class="wrap">
  <section class="hero" id="hero">
-  <h1 id="ht">Les meilleurs serveurs Discord francophones.</h1>
-  <p id="hp">Une communauté active remonte plus haut. Votes, ups et avis décident du classement, pas la publicité.</p>
-  <div class="search"><input id="q" type="search" placeholder="Rechercher un nom, un tag, un sujet…" aria-label="Rechercher"><button class="btn" id="go">Rechercher</button></div>
-  <div class="stats"><div><b id="s1">0</b>serveurs et bots</div><div><b id="s2">0</b>votes cette semaine</div><div><b id="s3">0</b>avis publiés</div></div>
+  <h1 id="ht"></h1>
+  <p id="hp"></p>
+  <div class="search"><input id="q" type="search" placeholder="Rechercher…" aria-label="Rechercher"><button class="btn" id="go">Rechercher</button></div>
+  <div class="stats" id="stats"></div>
  </section>
-
- <section class="sec" id="fs"><h2>À la une aujourd’hui <small>3 sélections tirées au sort chaque jour</small></h2><div class="grid" id="feat"></div></section>
-
+ <section class="sec" id="fs"><h2>À découvrir aujourd’hui <small>3 modules tirés au sort chaque jour</small></h2><div class="grid" id="feat"></div></section>
  <section class="sec" id="ls">
-  <h2 id="lt">Tous les serveurs</h2>
+  <h2 id="lt"></h2>
   <div class="chips" id="chips"></div>
-  <div class="chips"><span class="hint">Trier par</span><select id="sort"><option value="rel">Pertinence</option><option value="votes">Votes</option><option value="bump">Dernier up</option><option value="new">Nouveautés</option></select></div>
+  <div class="chips" id="chips2"></div>
   <div class="grid" id="list"></div>
  </section>
-<section class="sec" id="srch" hidden></section>
+ <section class="sec" id="srch" hidden></section>
+ <noscript><div class="empty">Ce site a besoin de JavaScript pour afficher les modules et les commandes.</div></noscript>
 </main>
-<footer><div class="wrap lg"><nav aria-label="Légal"><b>Légal</b><button data-lg="mentions">Mentions légales</button><button data-lg="privacy">Politique de confidentialité</button><button data-lg="cgu">Conditions d’utilisation</button><button data-lg="cookies">Cookies et stockage local</button><button data-lg="signaler">Signaler un contenu</button><button data-lg="engage">Nos engagements</button><button data-lg="aide">? Comprendre ces documents</button></nav><div>Nexil – annuaire francophone, service indépendant non affilié à Discord Inc. Version de démonstration : les données sont locales à ce navigateur.</div></div></footer>
+<footer><div class="wrap lg"><nav aria-label="Légal"><b>Légal</b><button data-lg="mentions">Mentions légales</button><button data-lg="privacy">Politique de confidentialité</button><button data-lg="cgu">Conditions d’utilisation</button><button data-lg="cookies">Cookies et stockage local</button><button data-lg="signaler">Contact et signalement</button><button data-lg="engage">Nos engagements</button><button data-lg="aide">? Comprendre ces documents</button></nav><div>Nexil – bot Discord de gestion, service indépendant non affilié à Discord Inc. Les modules et commandes affichés sont générés depuis le bot lui-même.</div></div></footer>
 
 <div class="ov" id="ov"><div class="mod" role="dialog" aria-modal="true"><div class="mh"><h3 id="mt"></h3><button id="mx" aria-label="Fermer">×</button></div><div class="mb" id="mbd"></div></div></div>
 <div id="toasts" aria-live="polite"></div>
 
+<script id="data" type="application/json">{"generated": "2026-12-05", "invite": {"permissions": 1099780451574, "scopes": "bot applications.commands"}, "categories": [{"id": "accueil", "name": "Accueil", "desc": "Arrivée, départ, rôle automatique, règlement, invitations"}, {"id": "moderation", "name": "Modération", "desc": "Sanctions, sécurité, salon piège, logs"}, {"id": "support", "name": "Support", "desc": "Tickets et messages personnalisés"}, {"id": "communaute", "name": "Communauté", "desc": "Niveaux (les statistiques se consultent avec /stats)"}], "sections": [{"id": "general", "name": "Général", "desc": "Présentation et aide."}, {"id": "moderation", "name": "Modération", "desc": "Sanctions, nettoyage et avertissements."}, {"id": "levels", "name": "Niveaux", "desc": "Ton niveau et le classement du serveur."}, {"id": "stats", "name": "Statistiques", "desc": "Activité en messages et en vocal."}, {"id": "tickets", "name": "Tickets", "desc": "Demandes liées aux tickets."}, {"id": "config", "name": "Administration", "desc": "Configuration complète du bot."}], "modules": [{"id": "welcome", "name": "Bienvenue", "desc": "Message d’arrivée en salon ou en MP, ghost pings", "cat": "accueil", "banner": "bienvenue", "tags": ["arrivée", "message"], "features": ["Message d’arrivée dans un salon ou en message privé", "Embed personnalisable : titre, texte, bannière, vignette, pied de page", "Variables : membre, serveur, nombre de membres, invitant…", "Ghost pings : mention dans des salons, supprimée aussitôt", "Aperçu avant d’activer"], "commands": []}, {"id": "leave", "name": "Départ", "desc": "Message quand un membre quitte le serveur", "cat": "accueil", "banner": "depart", "tags": ["départ", "message"], "features": ["Message dans un salon quand un membre quitte le serveur", "Même éditeur que le message d’arrivée", "Variable {days} : jours passés sur le serveur"], "commands": []}, {"id": "autorole", "name": "Rôle automatique", "desc": "Rôles donnés à l’arrivée (membres et bots)", "cat": "accueil", "banner": "role-automatique", "tags": ["rôles", "arrivée"], "features": ["Rôles distincts pour les membres et pour les bots", "Délai réglable avant l’attribution", "Âge minimal du compte", "Attend la validation de l’écran de règles de Discord", "Refuse les rôles administrateur par sécurité"], "commands": []}, {"id": "rules", "name": "Règlement", "desc": "Règlement en embed avec bouton « J’accepte »", "cat": "accueil", "banner": "reglement", "tags": ["règlement", "embed"], "features": ["Règlement en embed, avec un modèle prêt à l’emploi", "Bannière, couleur et pied de page personnalisables", "Bouton « J’accepte » : donne un rôle et peut en retirer un autre", "« Mettre à jour » modifie le message déjà publié"], "commands": []}, {"id": "invites", "name": "Invitations", "desc": "Qui a invité qui, compteurs", "cat": "accueil", "banner": "invitations", "tags": ["invitations"], "features": ["Qui a invité qui", "Compteurs d’invitations par membre", "Utilisable dans le message de bienvenue", "Nécessite la permission « Gérer le serveur »"], "commands": []}, {"id": "moderation", "name": "Sanctions", "desc": "Rôles staff, MP, sanctions automatiques", "cat": "moderation", "banner": "moderation", "tags": ["sanctions", "staff"], "features": ["Rôles staff configurables", "Bannissement, expulsion, sourdine et avertissements", "Historique des avertissements en cas numérotés", "Sanctions automatiques selon les avertissements", "Message privé au membre sanctionné"], "commands": ["ban", "clear", "kick", "mute", "snipe", "staff ajouter", "staff retirer", "unban", "unmute", "unwarn", "warn", "warns"]}, {"id": "security", "name": "Sécurité", "desc": "Anti-liens, spam, mentions, raid, bots", "cat": "moderation", "banner": "securite", "tags": ["anti-spam", "protection"], "features": ["Anti-liens et anti-invitations", "Anti-spam, anti-mentions de masse, anti-majuscules", "Protection contre les raids", "Contrôle des bots ajoutés", "Chaque protection se règle séparément"], "commands": []}, {"id": "trap", "name": "Salon piège", "desc": "Sanction automatique de qui écrit dans un salon piège", "cat": "moderation", "banner": "salon-piege", "tags": ["comptes piratés", "bots"], "features": ["Un ou plusieurs salons pièges", "Sanction au choix : bannissement, bannissement puis débannissement, expulsion ou sourdine", "Mode test : tout est loggué, rien n’est sanctionné", "Rôles exemptés ; les administrateurs ne sont jamais sanctionnés", "Message privé au membre (option)"], "commands": []}, {"id": "logs", "name": "Logs", "desc": "Journal du serveur : messages, membres, vocal…", "cat": "moderation", "banner": "logs", "tags": ["journal", "salons"], "features": ["5 catégories : messages, membres, vocal, serveur, sanctions", "Un salon par catégorie, activé séparément", "Création automatique des salons dans une catégorie privée", "Salons ignorés, bots inclus ou non", "Modérateur affiché pour les bannissements"], "commands": []}, {"id": "tickets", "name": "Tickets", "desc": "Panneaux, types, claim, archivage, transcripts", "cat": "support", "banner": "tickets", "tags": ["support"], "features": ["Panneaux avec plusieurs types de tickets", "Prise en charge (claim), fermeture et archivage", "Transcripts", "Demande de fermeture par le membre"], "commands": ["request close"]}, {"id": "embeds", "name": "Embeds", "desc": "Messages personnalisés avec boutons", "cat": "support", "banner": "embeds", "tags": ["messages", "boutons"], "features": ["Messages personnalisés : titre, texte, image, couleur", "Boutons : donner un rôle, ouvrir un lien, ouvrir un ticket", "Variables dans les réponses des boutons"], "commands": []}, {"id": "levels", "name": "Niveaux", "desc": "XP, message de niveau, rôles récompenses", "cat": "communaute", "banner": "niveaux", "tags": ["xp", "classement"], "features": ["XP gagnée en discutant", "Message de niveau personnalisable", "Rôles récompenses", "Classement du serveur"], "commands": ["rank", "top"]}, {"id": "stats", "name": "Statistiques", "desc": "Messages et vocal, jour par jour, avec graphique", "cat": "communaute", "banner": "statistiques", "tags": ["activité", "graphique"], "features": ["Messages et temps passé en vocal, jour par jour", "Graphique avec /stats", "Seuls des compteurs sont conservés, jamais le contenu des messages"], "commands": ["stats"]}], "commands": [{"name": "help", "desc": "Affiche les commandes du bot", "params": [], "section": "general", "perm": "Tout le monde", "module": ""}, {"name": "nexil", "desc": "Présentation du bot", "params": [], "section": "general", "perm": "Tout le monde", "module": ""}, {"name": "ban", "desc": "Bannit un membre (ou un utilisateur via son identifiant)", "params": [{"n": "utilisateur", "d": "Membre ou utilisateur", "r": true}, {"n": "raison", "d": "Motif (envoyé au membre en MP)", "r": false}, {"n": "supprimer_jours", "d": "Jours de messages à supprimer (0 à 7)", "r": false}], "section": "moderation", "perm": "Staff", "module": "moderation"}, {"name": "clear", "desc": "Supprime des messages dans ce salon", "params": [{"n": "nombre", "d": "Nombre de messages à supprimer (1 à 100)", "r": true}, {"n": "membre", "d": "Ne supprimer que ceux de ce membre", "r": false}], "section": "moderation", "perm": "Staff", "module": "moderation"}, {"name": "kick", "desc": "Expulse un membre", "params": [{"n": "membre", "d": "Membre à expulser", "r": true}, {"n": "raison", "d": "Motif (envoyé au membre en MP)", "r": false}], "section": "moderation", "perm": "Staff", "module": "moderation"}, {"name": "mute", "desc": "Met un membre en sourdine (timeout)", "params": [{"n": "membre", "d": "Membre", "r": true}, {"n": "duree", "d": "Durée : 30m, 2h, 1d (28 jours max)", "r": true}, {"n": "raison", "d": "Motif", "r": false}], "section": "moderation", "perm": "Staff", "module": "moderation"}, {"name": "snipe", "desc": "Affiche le dernier message supprimé dans ce salon", "params": [], "section": "moderation", "perm": "Staff", "module": "moderation"}, {"name": "staff ajouter", "desc": "Donne le rôle staff à un membre", "params": [{"n": "membre", "d": "Membre", "r": true}, {"n": "role", "d": "Rôle staff (par défaut : le premier défini)", "r": false}], "section": "moderation", "perm": "Administrateurs", "module": "moderation"}, {"name": "staff retirer", "desc": "Retire le rôle staff à un membre", "params": [{"n": "membre", "d": "Membre", "r": true}, {"n": "role", "d": "Rôle staff (par défaut : le premier défini)", "r": false}], "section": "moderation", "perm": "Administrateurs", "module": "moderation"}, {"name": "unban", "desc": "Débannit un utilisateur", "params": [{"n": "utilisateur", "d": "Utilisateur à débannir", "r": true}, {"n": "raison", "d": "Motif", "r": false}], "section": "moderation", "perm": "Staff", "module": "moderation"}, {"name": "unmute", "desc": "Retire la sourdine d’un membre", "params": [{"n": "membre", "d": "", "r": true}], "section": "moderation", "perm": "Staff", "module": "moderation"}, {"name": "unwarn", "desc": "Retire un avertissement (par son numéro de cas)", "params": [{"n": "cas", "d": "Numéro du cas (visible dans /warns)", "r": true}], "section": "moderation", "perm": "Staff", "module": "moderation"}, {"name": "warn", "desc": "Avertit un membre", "params": [{"n": "membre", "d": "Membre à avertir", "r": true}, {"n": "raison", "d": "Motif (envoyé au membre en MP)", "r": true}], "section": "moderation", "perm": "Staff", "module": "moderation"}, {"name": "warns", "desc": "Liste les avertissements d’un membre", "params": [{"n": "membre", "d": "", "r": true}], "section": "moderation", "perm": "Staff", "module": "moderation"}, {"name": "rank", "desc": "Affiche ton niveau (ou celui d’un membre)", "params": [{"n": "membre", "d": "", "r": false}], "section": "levels", "perm": "Tout le monde", "module": "levels"}, {"name": "top", "desc": "Classement des 10 meilleurs niveaux", "params": [], "section": "levels", "perm": "Tout le monde", "module": "levels"}, {"name": "stats", "desc": "Statistiques de messages et de vocal", "params": [{"n": "membre", "d": "Membre concerné (vide = tout le serveur)", "r": false}, {"n": "jours", "d": "Période du graphique", "r": false}], "section": "stats", "perm": "Tout le monde", "module": "stats"}, {"name": "request close", "desc": "Demande à l’auteur du ticket s’il accepte de le fermer", "params": [{"n": "reason", "d": "Raison de la demande (facultatif)", "r": false}], "section": "tickets", "perm": "Tout le monde", "module": "tickets"}, {"name": ".nv", "desc": "Affiche un bouton pour ouvrir la configuration (alternative à /config).", "params": [], "section": "config", "perm": "Administrateurs", "module": "", "prefix": true}, {"name": "config", "desc": "Configuration du bot (administrateurs)", "params": [], "section": "config", "perm": "Administrateurs", "module": ""}], "permissions": ["kick members", "ban members", "manage channels", "manage guild", "add reactions", "view audit log", "read messages", "send messages", "manage messages", "embed links", "attach files", "read message history", "external emojis", "manage roles", "moderate members"]}</script>
 <script>
 (function(){
-var H=3600000,BUMP=2*H,VOTE=12*H,KEY='nexil-v1';
+/* ===================== CONFIG : à régler une seule fois ===================== */
+var CONFIG={
+ clientId:'',   // ID de l'application Discord du bot : portail développeur > General Information > Application ID
+ support:'',    // lien d'invitation de ton serveur support (https://discord.gg/...), laisse vide pour masquer le bouton
+ contact:'mathismtz.pro@gmail.com'
+};
+/* ============================================================================ */
+var KEY='nexil-v2';
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-var now=Date.now();
-function mk(k,id,n,d,t,m,o,v,h,b,r){return{k:k,id:id,name:n,desc:d,tags:t,members:m,online:o,votes:v,hue:h,bumpAt:now-b*H,created:now-r*86400000,invite:'#',img:'',logo:'',owner:'',reviews:[]}}
-var seed=[
-mk('server',1,'Le Comptoir','Communauté francophone chaleureuse : discussions, soirées jeux et entraide au quotidien.',['communauté','discussion','jeux'],12840,2210,142,265,.4,90),
-mk('server',2,'Atelier Créatif','Artistes, graphistes et vidéastes partagent leurs projets et reçoivent des retours sincères.',['art','créatif','communauté'],6320,980,96,285,3,40),
-mk('server',3,'Arène FR','Tournois hebdomadaires, équipes classées et coaching pour les joueurs compétitifs.',['esport','gaming','tournois'],18400,3100,188,270,1.5,200),
-mk('server',4,'Dev Hexagone','Entraide en code, revues de projets et veille techno entre développeurs francophones.',['dev','tech','entraide'],4150,610,71,255,5,25),
-mk('server',5,'Mangaverse','Manga, anime et lecture commune. Un salon par série, sans spoil forcé.',['manga','anime','culture'],9720,1540,64,300,.1,310),
-mk('server',6,'Nuit Blanche','Un serveur calme pour discuter tard, écouter de la musique et se détendre.',['chill','musique','communauté'],2890,420,33,260,8,12),
-mk('bot',101,'Sentinelle','Modération automatique, filtres anti-spam et journaux détaillés pour garder un serveur sain.',['modération','sécurité','utilitaire'],0,0,188,265,.3,400),
-mk('bot',102,'Mélodie','Musique en salon vocal depuis vos plateformes, avec file d’attente et filtres audio.',['musique','vocal','divertissement'],0,0,152,280,1,150),
-mk('bot',103,'Niveaux+','Système d’expérience, rôles de niveaux et classements personnalisables par salon.',['niveaux','économie','communauté'],0,0,121,270,2,60),
-mk('bot',104,'Ticketeur','Tickets de support, transcriptions et statistiques pour les équipes de modération.',['tickets','support','utilitaire'],0,0,88,255,6,35)];
-seed.forEach(function(s){s.reviews=[{n:'Camille',r:5,t:'Super ambiance, équipe réactive.',d:now-3*86400000},{n:'Yanis',r:4,t:'Très actif, je recommande.',d:now-9*86400000}]});
-var S={items:seed.slice(),voted:{},xp:{},reports:[],tab:'server',tag:'',q:'',cb:[],pseudo:'',sf:'',admin:false,posts:[
-{id:1,type:'staff',sid:1,title:'Modérateurs bienveillants',desc:'On cherche **2 modérateurs** actifs le soir.\n- Majeur(e)\n- À l’écoute des membres',role:'Modérateur',pseudo:'Camille',min:0,max:0,d:now-2*86400000},
-{id:2,type:'partner',sid:3,title:'Partenariat entre serveurs gaming',desc:'Échange de visibilité et événements communs.',role:'',pseudo:'Yanis',min:1000,max:20000,d:now-5*86400000}]};
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.items){S.items=p.items;S.voted=p.voted||{};S.cb=p.cb||[];S.posts=p.posts||S.posts;S.pseudo=p.pseudo||'';S.reports=p.reports||[]}}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({items:S.items,voted:S.voted,cb:S.cb,posts:S.posts,pseudo:S.pseudo,reports:S.reports}))}catch(e){}}
-try{S.admin=localStorage.getItem(KEY+'-admin')==='1';S.me=localStorage.getItem(KEY+'-me');if(!S.me){S.me='u'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);localStorage.setItem(KEY+'-me',S.me)}}catch(e){S.me='u'+Date.now()}
+var DATA=JSON.parse($('#data').textContent||'{}');
+var S={tab:'modules',cat:'',sec:'',perm:'',q:'',sort:'logic'};
+var PERM_FR={view_channel:'Voir les salons',send_messages:'Envoyer des messages',embed_links:'Intégrer des liens',attach_files:'Joindre des fichiers',read_message_history:'Voir les anciens messages',add_reactions:'Ajouter des réactions',use_external_emojis:'Utiliser des emojis externes',manage_roles:'Gérer les rôles',manage_channels:'Gérer les salons',manage_messages:'Gérer les messages',manage_guild:'Gérer le serveur',kick_members:'Expulser des membres',ban_members:'Bannir des membres',moderate_members:'Exclure temporairement des membres',view_audit_log:'Voir les logs du serveur'};
 function toast(t){var d=document.createElement('div');d.className='toast';d.textContent=t;$('#toasts').appendChild(d);setTimeout(function(){d.remove()},3200)}
-function score(i){var h=(Date.now()-i.bumpAt)/H;return i.votes*3+Math.max(0,24-h*4)*2+Math.min(i.reviews.length,20)}
-function avg(i){return i.reviews.length?(i.reviews.reduce(function(a,r){return a+r.r},0)/i.reviews.length).toFixed(1):'–'}
-function fmt(n){return n>=1000?(n/1000).toFixed(1).replace('.0','').replace('.',',')+' k':n}
-function ago(ms){var m=Math.floor(ms/60000);return m<1?'à l’instant':m<60?'il y a '+m+' min':m<1440?'il y a '+Math.floor(m/60)+' h':'il y a '+Math.floor(m/1440)+' j'}
-function grad(h){var a=Math.round(250+h*12)%360;return 'linear-gradient(135deg,hsl('+a+',70%,22%),hsl('+(a+40)%360+',60%,10%))'}
-function bg(i,kind){var u=kind==='b'?i.img:i.logo;return u?'url('+JSON.stringify(u).replace(/^"|"$/g,'').replace(/\\"/g,'"').replace(/["()]/g,function(c){return encodeURIComponent(c)})+')':grad(i.hue)}
 function daily(list){var d=new Date(),s=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),a=list.slice();
  function rnd(){s=(s*9301+49297)%233280;return s/233280}
  for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a.slice(0,3)}
-function card(i,rank,ft){
- var up=Date.now()-i.bumpAt<BUMP;
- return '<article class="card'+(ft?' ft':'')+(S.xp[i.id]?' xp':'')+'" data-id="'+i.id+'"><div class="ban" style="background-image:'+bg(i,'b')+'">'+(rank?'<span class="rk'+(up?' up':'')+'">#'+rank+(up?' · up récent':'')+'</span>':'<span class="rk">À la une</span>')+'</div>'+
- '<div class="av" style="background-image:'+bg(i,'l')+'">'+(i.logo?'':esc(i.name.charAt(0)))+'</div>'+
- '<div class="cb"><h3>'+esc(i.name)+(i.owner===S.me?' <span class="tg" style="cursor:default">le tien</span>':'')+bds(i)+'</h3><div class="dsc">'+md(i.desc)+'</div>'+((i.desc.length>110||/\n/.test(i.desc))?'<button class="more" data-a="more">'+(S.xp[i.id]?'Réduire':'Voir toute la description')+'</button>':'')+
- '<div class="tags">'+i.tags.map(function(t){return '<span class="tg" data-tag="'+esc(t)+'">'+esc(t)+'</span>'}).join('')+'</div>'+
- '<div class="meta">'+(i.k==='server'?'<span><span class="dot"></span><b>'+fmt(i.online)+'</b> en ligne</span><span><b>'+fmt(i.members)+'</b> membres</span>':'<span><b>'+fmt(i.online)+'</b> serveurs</span>')+'<span><b>'+i.votes+'</b> votes</span><span>★ <b>'+avg(i)+'</b> ('+i.reviews.length+')</span></div>'+
- '<div class="act"><button class="btn" data-a="vote">Voter</button>'+(i.owner===S.me?'<button class="btn g" data-a="bump">Up</button>':'')+'<button class="btn g" data-a="open">Avis</button></div></div></article>'}
+function catName(id){var c=(DATA.categories||[]).filter(function(x){return x.id===id})[0];return c?c.name:''}
+function secName(id){var c=(DATA.sections||[]).filter(function(x){return x.id===id})[0];return c?c.name:''}
+function banner(m){return 'assets/banners/'+m.banner+'.png'}
+function modById(id){return (DATA.modules||[]).filter(function(m){return m.id===id})[0]}
+function cmdByName(n){return (DATA.commands||[]).filter(function(c){return c.name===n})[0]}
+function disp(c){return c.prefix?c.name:'/'+c.name}
+function usage(c){return disp(c)+c.params.map(function(p){return p.r?' <'+p.n+'>':' ['+p.n+']'}).join('')}
+function pcls(p){return p==='Staff'?'st':p==='Administrateurs'?'ad':'ev'}
+function copy(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Copié : '+t)},function(){toast('Copie impossible : sélectionne le texte.')})}else toast('Copie impossible : sélectionne le texte.')}
+function inviteUrl(){return 'https://discord.com/oauth2/authorize?client_id='+encodeURIComponent(CONFIG.clientId)+'&permissions='+((DATA.invite||{}).permissions||0)+'&scope='+encodeURIComponent((DATA.invite||{}).scopes||'bot applications.commands')}
+function addBot(){if(!CONFIG.clientId){toast('Renseigne CONFIG.clientId dans index.html pour activer ce bouton.');return}window.open(inviteUrl(),'_blank','noopener')}
+function support(){if(CONFIG.support)window.open(CONFIG.support,'_blank','noopener')}
+
+/* ---------- cartes ---------- */
+function mcard(m,ft){var n=m.commands.length;
+ return '<article class="card'+(ft?' ft':'')+'" data-id="'+esc(m.id)+'"><div class="ban" style="background-image:url('+banner(m)+')"><span class="rk">'+esc(catName(m.cat))+'</span></div>'+
+ '<div class="cb"><h3>'+esc(m.name)+'</h3><div class="dsc">'+esc(m.desc)+'</div>'+
+ '<div class="tags">'+m.tags.map(function(t){return '<span class="tg" data-tag="'+esc(t)+'">'+esc(t)+'</span>'}).join('')+'</div>'+
+ '<div class="meta"><span>'+(n?'<b>'+n+'</b> '+(n>1?'commandes':'commande'):'Réglé depuis <b>/config</b>')+'</span><span><b>'+m.features.length+'</b> fonctions</span></div>'+
+ '<div class="act"><button class="btn" data-a="open">Détails</button>'+(n?'<button class="btn g" data-a="cmds">Commandes</button>':'<button class="btn g" data-a="cfg">Copier /config</button>')+'</div></div></article>'}
+function ccard(c){var m=c.module?modById(c.module):null;
+ return '<article class="card cm" data-n="'+esc(c.name)+'"><div class="cb"><div class="ch"><h3>'+esc(disp(c))+'</h3><span class="pm '+pcls(c.perm)+'">'+esc(c.perm)+'</span></div><div class="dsc">'+esc(c.desc)+'</div>'+
+ (c.params.length?'<div class="us">'+esc(usage(c))+'</div><div class="pl">'+c.params.map(function(p){return '<div><b>'+esc(p.n)+'</b>'+(p.r?'':' (facultatif)')+(p.d?' : '+esc(p.d):'')+'</div>'}).join('')+'</div>':'')+
+ '<div class="meta"><span><b>'+esc(secName(c.section))+'</b></span></div>'+
+ '<div class="act"><button class="btn" data-a="copy">Copier</button>'+(m?'<button class="btn g" data-a="mod">Voir le module</button>':'')+'</div></div></article>'}
+
+/* ---------- rendu ---------- */
+function setHero(h,p,ph,stats,search){$('#ht').innerHTML=h;$('#hp').textContent=p;$('#q').placeholder=ph;$('#stats').innerHTML=stats.map(function(s){return '<div><b>'+esc(s[0])+'</b>'+esc(s[1])+'</div>'}).join('');$('#hero').classList.toggle('s',!search)}
+function chips(list,cur,key){return '<button class="chip'+(cur?'':' on')+'" data-f="'+key+'" data-v="">Tous</button>'+list.map(function(x){return '<button class="chip'+(cur===x[0]?' on':'')+'" data-f="'+key+'" data-v="'+esc(x[0])+'">'+esc(x[1])+'</button>'}).join('')}
 function render(){
- var se=S.tab==='search';['#hero','#fs','#ls'].forEach(function(s){$(s).hidden=se});$('#srch').hidden=!se;if(se){renderSearch();return}
- var kind=S.tab,items=S.items.filter(function(i){return i.k===kind});
- var isS=kind==='server';
- $('#ht').textContent=isS?'Les meilleurs serveurs Discord francophones.':'Les bots Discord que la communauté recommande.';
- $('#lt').textContent=isS?'Tous les serveurs':'Tous les bots';
- $('#s1').textContent=S.items.length;
- $('#s2').textContent=S.items.reduce(function(a,i){return a+i.votes},0);
- $('#s3').textContent=S.items.reduce(function(a,i){return a+i.reviews.length},0);
- $('#feat').innerHTML=daily(items).map(function(i){return card(i,0,true)}).join('');
- var cnt={};items.forEach(function(i){i.tags.forEach(function(t){cnt[t]=(cnt[t]||0)+1})});
- var top=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,10);
- $('#chips').innerHTML='<button class="chip'+(S.tag?'':' on')+'" data-tag="">Tous</button>'+top.map(function(t){return '<button class="chip'+(S.tag===t?' on':'')+'" data-tag="'+esc(t)+'">'+esc(t)+'</button>'}).join('');
+ var t=S.tab;$('#q').value=S.q;document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('on',b.dataset.k===t)});
+ var st=t==='start';['#fs','#ls'].forEach(function(s){$(s).hidden=st});$('#srch').hidden=!st;
+ if(t==='modules'){renderModules()}else if(t==='commands'){renderCommands()}else{renderStart()}
+}
+function renderModules(){
+ var mods=DATA.modules||[],nc=(DATA.commands||[]).length;
+ setHero('Le bot Discord <em>simple à régler</em>, sérieux à l’usage.','Tout se configure directement dans Discord, module par module. Rien ne s’active tant que tu ne l’as pas décidé.','Rechercher un module, une fonction, un tag…',[[mods.length,'modules'],[nc,'commandes'],['0','module actif sans ton accord']],true);
+ $('#fs').hidden=false;
+ $('#feat').innerHTML=daily(mods).map(function(m){return mcard(m,true)}).join('');
+ $('#lt').textContent='Tous les modules';
+ $('#chips').innerHTML=chips((DATA.categories||[]).map(function(c){return [c.id,c.name]}),S.cat,'cat');
+ $('#chips2').innerHTML='<span class="hint">Trier par</span><select id="sort"><option value="logic">Ordre logique</option><option value="name">Nom</option><option value="cmds">Nombre de commandes</option></select>';
+ $('#sort').value=S.sort;
  var q=S.q.toLowerCase().trim();
- var l=items.filter(function(i){return (!S.tag||i.tags.indexOf(S.tag)>-1)&&(!q||(i.name+' '+i.desc+' '+i.tags.join(' ')).toLowerCase().indexOf(q)>-1)});
- var s=$('#sort').value;
- l.sort(function(a,b){return s==='votes'?b.votes-a.votes:s==='bump'?b.bumpAt-a.bumpAt:s==='new'?b.created-a.created:score(b)-score(a)});
- $('#list').innerHTML=l.length?l.map(function(i,n){return card(i,n+1)}).join(''):'<div class="empty">Aucun résultat. Essayez un autre tag ou ajoutez le vôtre avec le bouton Ajouter.</div>'}
-function find(id){return S.items.filter(function(i){return i.id==id})[0]}
-function vote(i){var k='v'+i.id,t=S.voted[k]||0,left=VOTE-(Date.now()-t);
- if(left>0){toast('Vous avez déjà voté. Prochain vote dans '+Math.ceil(left/H)+' h.');return}
- i.votes++;S.voted[k]=Date.now();save();render();toast('Vote enregistré pour '+i.name+'.')}
-function bump(i){if(i.owner!==S.me){toast('Seul le propriétaire peut up ce '+(i.k==='server'?'serveur':'bot')+'.');return}var left=BUMP-(Date.now()-i.bumpAt);
- if(left>0){var m=Math.ceil(left/60000);toast('Up indisponible. Revenez dans '+(m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min')+'.');return}
- i.bumpAt=Date.now();save();render();toast(i.name+' remonte en tête de liste.')}
+ var l=mods.filter(function(m){return (!S.cat||m.cat===S.cat)&&(!q||(m.name+' '+m.desc+' '+m.tags.join(' ')+' '+m.features.join(' ')).toLowerCase().indexOf(q)>-1)});
+ if(S.sort==='name')l.sort(function(a,b){return a.name.localeCompare(b.name,'fr')});else if(S.sort==='cmds')l.sort(function(a,b){return b.commands.length-a.commands.length});
+ $('#list').innerHTML=l.length?l.map(function(m){return mcard(m)}).join(''):'<div class="empty">Aucun module ne correspond. Essaie un autre mot ou retire le filtre.</div>'}
+function renderCommands(){
+ var cs=DATA.commands||[];
+ setHero('Toutes les <em>commandes</em> de Nexil.','Cette liste est générée depuis le bot lui-même : elle est toujours à jour. Clique sur « Copier » pour la coller dans Discord.','Rechercher une commande, un paramètre…',[[cs.length,'commandes'],[(DATA.sections||[]).length,'rubriques'],[DATA.generated?new Date(DATA.generated+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'–','dernière mise à jour']],true);
+ $('#fs').hidden=true;
+ $('#lt').textContent='Toutes les commandes';
+ $('#chips').innerHTML=chips((DATA.sections||[]).filter(function(s){return cs.some(function(c){return c.section===s.id})}).map(function(s){return [s.id,s.name]}),S.sec,'sec');
+ $('#chips2').innerHTML='<span class="hint">Qui peut l’utiliser</span>'+chips([['Tout le monde','Tout le monde'],['Staff','Staff'],['Administrateurs','Administrateurs']],S.perm,'perm');
+ var q=S.q.toLowerCase().trim();
+ var l=cs.filter(function(c){return (!S.sec||c.section===S.sec)&&(!S.perm||c.perm===S.perm)&&(!q||(c.name+' '+c.desc+' '+c.params.map(function(p){return p.n+' '+p.d}).join(' ')).toLowerCase().indexOf(q)>-1)});
+ $('#list').innerHTML=l.length?l.map(ccard).join(''):'<div class="empty">Aucune commande ne correspond.</div>'}
+function renderStart(){
+ setHero('Prêt en <em>quatre étapes</em>.','','',[],false);
+ var perms=((DATA.permissions||[]).map(function(p){return PERM_FR[p.replace(/ /g,'_')]||p}));
+ $('#srch').innerHTML='<h2>Pour bien démarrer</h2><div class="grid">'+
+ '<article class="card step"><div class="n">1</div><h3>Ajouter Nexil</h3><p>Invite le bot sur ton serveur. Il demande uniquement les permissions utiles à ses modules.</p><button class="btn" data-a="addbot">Ajouter Nexil</button></article>'+
+ '<article class="card step"><div class="n">2</div><h3>Placer son rôle</h3><p>Dans Paramètres du serveur &gt; Rôles, fais glisser le rôle du bot <b>au-dessus</b> des rôles qu’il doit donner ou des membres qu’il doit sanctionner.</p></article>'+
+ '<article class="card step"><div class="n">3</div><h3>Ouvrir la configuration</h3><p>Tape <code>/config</code> (ou <code>.nv</code>). Le bouton « Vérifier le bot » te dit s’il manque une permission.</p><button class="btn g" data-a="cfg">Copier /config</button></article>'+
+ '<article class="card step"><div class="n">4</div><h3>Régler module par module</h3><p>Choisis une catégorie puis un module. Chaque module a des étapes simples, un aperçu, et ne s’active que quand tu cliques sur « Activer ».</p><button class="btn g" data-a="gomods">Voir les modules</button></article></div>'+
+ '<h2 style="margin-top:34px">Permissions demandées</h2><div class="cols">'+perms.map(function(p){return '<div>'+esc(p)+'</div>'}).join('')+'</div>'+
+ '<h2 style="margin-top:34px">Questions fréquentes</h2><div class="faq">'+
+ '<details class="enc"><summary>Le bot ne peut pas donner un rôle ou sanctionner quelqu’un</summary><p>Presque toujours un problème de hiérarchie : le rôle du bot doit être placé au-dessus des rôles à gérer. <code>/config</code> &gt; « Vérifier le bot » indique ce qui bloque.</p></details>'+
+ '<details class="enc"><summary>Est-ce que quelque chose s’active tout seul ?</summary><p>Non. À l’installation, aucun module n’est actif. Tu actives chaque module quand tu es prêt, et le bot ne crée des salons que si tu cliques sur le bouton prévu (par exemple pour les logs).</p></details>'+
+ '<details class="enc"><summary>Qui peut utiliser /config ?</summary><p>Les administrateurs du serveur. Les commandes de modération demandent un rôle staff, que tu choisis dans le module Sanctions.</p></details>'+
+ '<details class="enc"><summary>Le bot lit-il mes messages ?</summary><p>Il les analyse en direct pour ses fonctions (sécurité, niveaux, statistiques), mais ne conserve pas leur contenu. Seuls les transcripts de tickets que tu actives sont enregistrés. Détails dans la politique de confidentialité.</p></details>'+
+ '</div><div style="display:flex;gap:10px;margin-top:26px;flex-wrap:wrap"><button class="btn" data-a="addbot">Ajouter Nexil</button><button class="btn g" data-a="sup2"'+(CONFIG.support?'':' hidden')+'>Rejoindre le support</button></div>'}
+
+/* ---------- fenêtres ---------- */
 function openM(title,html,w){document.querySelector('.mod').classList.toggle('w',!!w);$('#mt').textContent=title;$('#mbd').innerHTML=html;$('#ov').classList.add('on')}
 function closeM(){$('#ov').classList.remove('on')}
-function detail(i){
- var rv=i.reviews.slice().sort(function(a,b){return b.d-a.d}).map(function(r){return '<div class="rev"><b>'+esc(r.n)+'</b> <span>'+'★'.repeat(r.r)+'</span><small>'+ago(Date.now()-r.d)+'</small><div class="md">'+md(r.t)+'</div></div>'}).join(''),isS=i.k==='server',bs=bl(i);
- var adm=S.admin?'<h3>Retouche admin</h3><label>Nom<input id="en" maxlength="40" value="'+esc(i.name)+'"></label><label>Description<textarea id="ed" rows="8" maxlength="2000">'+esc(i.desc)+'</textarea></label><label>Tags<input id="et" value="'+esc(i.tags.join(', '))+'"></label><label>Lien d’invitation<input id="ei" value="'+esc(i.invite)+'"></label><div class="hint">Badges</div>'+all().map(function(x){return '<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-b="'+x.id+'"'+((i.badges||[]).indexOf(x.id)>-1?' checked':'')+'> '+bsvg(x)+' '+esc(x.n)+'</label>'}).join('')+'<div style="display:flex;gap:8px"><button class="btn" id="eo">Enregistrer</button><button class="btn g" id="edl">Supprimer</button></div>':'';
- openM(i.name,'<div class="ban" style="height:130px;margin:-20px -20px 0;background-image:'+bg(i,'b')+'"></div><div style="display:flex;gap:14px;align-items:flex-end;margin-top:-30px;padding:0 4px;position:relative;z-index:1"><div class="av" style="margin:0;flex:none;background-image:'+bg(i,'l')+'">'+(i.logo?'':esc(i.name.charAt(0)))+'</div><h3 style="font-size:22px;line-height:1.2;margin:0 0 2px">'+esc(i.name)+bds(i)+'</h3></div>'+
- '<div class="meta">'+(isS?'<span><span class="dot"></span><b>'+fmt(i.online)+'</b> en ligne</span><span><b>'+fmt(i.members)+'</b> membres</span>':'<span><b>'+fmt(i.online)+'</b> serveurs</span>')+'<span><b>'+i.votes+'</b> votes</span><span>★ <b>'+avg(i)+'</b> ('+i.reviews.length+' avis)</span></div>'+
- '<div class="md">'+md(i.desc)+'</div><div class="tags">'+i.tags.map(function(t){return '<span class="tg" data-tag="'+esc(t)+'">'+esc(t)+'</span>'}).join('')+'</div>'+
- '<div style="display:flex;gap:8px"><a class="btn" style="flex:1;text-align:center" href="'+(/^https?:\/\//.test(i.invite)?esc(i.invite):'#')+'" target="_blank" rel="noopener">'+(isS?'Rejoindre le serveur':'Inviter le bot')+'</a><button class="btn g" id="dv">Voter · '+i.votes+'</button></div>'+
- (bs.length?'<h3>Badges</h3>'+bs.map(function(x){return '<div class="rev" style="display:flex;gap:10px;align-items:center">'+bsvg(x)+'<div><b>'+esc(x.n)+'</b><div class="hint">'+esc(x.d)+'</div></div></div>'}).join(''):'')+adm+
- '<h3>Laisser un avis</h3><div class="stars" id="st">'+[1,2,3,4,5].map(function(n){return '<button data-n="'+n+'" aria-label="'+n+' étoiles">★</button>'}).join('')+'</div>'+
- '<label>Votre pseudo<input id="rn" maxlength="24" value="'+esc(S.pseudo)+'"></label><label>Votre avis<textarea id="rt" rows="3" maxlength="300"></textarea></label>'+
- '<button class="btn" id="rs">Publier l’avis</button><h3>Avis ('+i.reviews.length+')</h3>'+(rv||'<div class="hint">Aucun avis pour l’instant. Soyez le premier.</div>')+'<button class="more" data-lg="signaler" data-sid="'+i.id+'">Signaler ce contenu</button>',true);
- var rate=0;$('#dv').onclick=function(){vote(i);detail(i)};
- $('#st').onclick=function(e){var n=e.target.dataset&&e.target.dataset.n;if(!n)return;rate=+n;[].forEach.call(this.children,function(b,x){b.classList.toggle('on',x<rate)})};
- $('#rs').onclick=function(){var n=$('#rn').value.trim(),t=$('#rt').value.trim();
-  if(!rate||!n||t.length<5){toast('Choisissez une note, un pseudo et écrivez au moins 5 caractères.');return}
-  i.reviews.push({n:n,r:rate,t:t,d:Date.now()});S.pseudo=n;save();render();detail(i);toast('Avis publié.')};
- if(S.admin){$('#eo').onclick=function(){i.name=$('#en').value.trim()||i.name;i.desc=$('#ed').value.trim()||i.desc;i.tags=$('#et').value.split(',').map(function(t){return t.trim().toLowerCase()}).filter(Boolean).slice(0,5);i.invite=$('#ei').value.trim();
-   i.badges=[].map.call(document.querySelectorAll('#mbd [data-b]:checked'),function(c){return c.dataset.b});save();render();detail(i);toast('Profil mis à jour.')};
-  $('#edl').onclick=function(){if(confirm('Supprimer '+i.name+' ?')){S.items=S.items.filter(function(x){return x!==i});save();closeM();render()}}}}
-function addForm(){
- var isS=S.tab==='server';
- openM(isS?'Ajouter un serveur':'Ajouter un bot','<label>Nom<input id="fn" maxlength="40"></label>'+
- '<label>Description (présentez vraiment votre '+(isS?'serveur':'bot')+')<textarea id="fd" rows="8" maxlength="2000"></textarea></label><div class="hint" id="dcn">0 / 2000 · Format Discord : **gras**, __souligné__, *italique*, ~~barré~~, ||spoiler||, - listes</div>'+
- '<label>'+(isS?'Lien d’invitation Discord':'Lien d’invitation du bot')+'<input id="fi" placeholder="https://discord.gg/…"></label>'+
- '<label>Tags (5 maximum, séparés par des virgules)<input id="ft" placeholder="communauté, jeux, musique"></label><div class="hint" id="tc">0 / 5 tags</div>'+
- '<label>Bannière (PNG, JPG ou GIF animé)<input id="fb" type="file" accept="image/*"></label>'+
- '<label>Logo (PNG, JPG ou GIF animé)<input id="fl" type="file" accept="image/*"></label>'+
- '<div class="hint">Seul le propriétaire peut up. Avec la connexion Discord, on vérifie que tu gères ce serveur.</div><button class="btn" id="fs2">Publier</button>');
- var img='',logo='';
- function rd(el,cb){el.onchange=function(){var f=el.files[0];if(!f)return;if(f.size>1500000){toast('Image trop lourde (1,5 Mo maximum en démo).');el.value='';return}var r=new FileReader();r.onload=function(){cb(r.result)};r.readAsDataURL(f)}}
- $('#fd').oninput=function(){$('#dcn').textContent=this.value.length+' / 2000 · Format Discord : **gras**, __souligné__, *italique*, ~~barré~~, ||spoiler||, - listes'};
- rd($('#fb'),function(d){img=d});rd($('#fl'),function(d){logo=d});
- function tg(){return $('#ft').value.split(',').map(function(t){return t.trim().toLowerCase()}).filter(Boolean)}
- $('#ft').oninput=function(){var n=tg().length;$('#tc').textContent=n+' / 5 tags'+(n>5?' : retirez-en '+(n-5):'')};
- $('#fs2').onclick=function(){var n=$('#fn').value.trim(),d=$('#fd').value.trim(),inv=$('#fi').value.trim(),t=tg();
-  if(n.length<3||d.length<10){toast('Nom (3 caractères minimum) et description (10 minimum) obligatoires.');return}
-  if(!/^https:\/\/(discord\.gg|discord\.com)\//.test(inv)){toast('Le lien doit commencer par https://discord.gg/ ou https://discord.com/.');return}
-  if(!t.length||t.length>5){toast('Indiquez entre 1 et 5 tags.');return}
-  var it=mk(S.tab,Date.now(),n,d,t,0,0,0,Math.random()*10,0,0);it.invite=inv;it.img=img;it.logo=logo;it.owner=S.me;it.reviews=[];
-  if(isS){it.members=0;it.online=0}S.items.push(it);save();closeM();render();toast(n+' est en ligne. Pensez à l’up toutes les 2 h.')}}
-document.addEventListener('click',function(e){
- if(e.target.classList.contains('spo')){e.target.classList.toggle('on');return}
- var t=e.target.closest('[data-tag]');if(t&&!e.target.closest('.mod')){S.tag=t.dataset.tag;render();$('#list').scrollIntoView({behavior:'smooth',block:'start'});return}
- if(t&&e.target.closest('.mod')){closeM();S.tag=t.dataset.tag;render();return}
- var b=e.target.closest('[data-a]');if(b){var i=find(b.closest('.card').dataset.id);if(!i)return;var a=b.dataset.a;if(a==='more'){var o=b.closest('.card').classList.toggle('xp');if(o)S.xp[i.id]=1;else delete S.xp[i.id];b.textContent=o?'Réduire':'Voir toute la description';return}if(a==='vote')vote(i);else if(a==='bump')bump(i);else detail(i);return}
- var c=e.target.closest('.card');if(c&&!e.target.closest('.mod')){var x=find(c.dataset.id);if(x)detail(x)}});
-document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});b.classList.add('on');S.tab=b.dataset.k;S.tag='';render()}});
-$('#add').onclick=addForm;$('#mx').onclick=closeM;
-$('#ov').addEventListener('mousedown',function(e){if(e.target===this)closeM()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
-$('#q').oninput=function(){S.q=this.value;render()};$('#go').onclick=function(){S.q=$('#q').value;render();$('#list').scrollIntoView({behavior:'smooth'})};
-$('#sort').onchange=render;
-var cd=$('#cd'),cr=$('#cr'),x=0,y=0,rx=0,ry=0;
-if(matchMedia('(pointer:fine)').matches){
- document.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;cd.style.transform='translate('+x+'px,'+y+'px)';cr.classList.toggle('h',!!e.target.closest('button,a,input,textarea,select,label,.card,.tg'))});
- (function loop(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;cr.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop)})()}
-
-var ADMIN={email:'mathismtz.pro@gmail.com',discord:'1347654475262722078',pseudo:'yosh.exe'},FIRST_N=50;
-function md(s){s=esc(s);return s.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*\*(.+?)\*\*\*/g,'<b><i>$1</i></b>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/__(.+?)__/g,'<u>$1</u>').replace(/\*(.+?)\*/g,'<i>$1</i>').replace(/(^|[\s(])_(.+?)_(?=[\s).,!?]|$)/g,'$1<i>$2</i>').replace(/~~(.+?)~~/g,'<s>$1</s>').replace(/\|\|(.+?)\|\|/g,'<span class="spo">$1</span>').replace(/^&gt; ?(.*)$/gm,'<blockquote>$1</blockquote>').replace(/^[-•] (.*)$/gm,'• $1').replace(/\n/g,'<br>').replace(/<\/blockquote><br>/g,'</blockquote>')}
-var BLOB='M50 0A50 50 0 0 1 100 50A50 50 0 0 1 50 100H18A18 18 0 0 1 0 82V50A50 50 0 0 1 50 0Z',AMB=['#fcd34d','#d97706'],VIO=['#a78bfa','#5b32c4'];
-var BASE=[
-{id:'first',n:'Première heure',d:'Parmi les '+FIRST_N+' premiers serveurs inscrits sur Nexil. Attribué automatiquement.',c:VIO,g:'M50 22C52 40 60 48 78 50C60 52 52 60 50 78C48 60 40 52 22 50C40 48 48 40 50 22Z'},
-{id:'staff',n:'Staff Nexil',d:'Fait partie de l’équipe Nexil. Attribué par l’administrateur.',c:['#a5b4fc','#4338ca'],g:'M50 21L75 30V50C75 65 64 73 50 79C36 73 25 65 25 50V30Z'},
-{id:'boost',n:'Booster',d:'Soutient Nexil avec un boost. Attribué par l’administrateur.',c:AMB,g:'M57 21L31 55H47L42 79L69 44H52Z'},
-{id:'vip',n:'VIP',d:'Partenaire VIP de Nexil. Attribué par l’administrateur.',c:AMB,g:'M24 66L28 35L41 49L50 29L59 49L72 35L76 66ZM24 70H76V78H24Z'},
-{id:'top',n:'Mieux noté',d:'Note moyenne d’au moins 4,5 avec 3 avis ou plus. Attribué automatiquement.',c:AMB,g:'M50 24L58 43L78 45L63 59L67 79L50 69L33 79L37 59L22 45L42 43Z'},
-{id:'active',n:'Serveur actif',d:'Au moins 15 % des membres en ligne, ou un up de moins de 24 h. Le bot vérifiera bientôt l’activité réelle.',c:['#6ee7b7','#059669'],g:'M27 56H40V75H27ZM43.5 42H56.5V75H43.5ZM60 26H73V75H60Z'},
-{id:'reco',n:'Recommandé',d:'Sélectionné par l’équipe Nexil. Attribué par l’administrateur.',c:VIO,g:'M50 76C18 54 25 27 42 29C47 30 50 34 50 38C50 34 53 31 58 29C75 27 82 54 50 76Z'}];
-document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute"><defs>'+BASE.map(function(b){return '<linearGradient id="g-'+b.id+'" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" stop-color="'+b.c[0]+'"/><stop offset="1" stop-color="'+b.c[1]+'"/></linearGradient>'}).join('')+'</defs></svg>');
-function all(){return BASE.concat(S.cb)}
-function bsvg(b){var t=esc(b.n+' : '+b.d);return b.img?'<span class="bd" title="'+t+'" style="background-image:url('+b.img+')"></span>':'<svg class="bd" viewBox="0 0 100 100" role="img"><title>'+t+'</title><path d="'+BLOB+'" fill="url(#g-'+b.id+')"/><path d="'+b.g+'" fill="#07060c"/></svg>'}
-function firstSet(n){var o={};S.items.filter(function(i){return i.k==='server'}).sort(function(a,b){return a.created-b.created||a.id-b.id}).slice(0,n).forEach(function(i){o[i.id]=1});return o}
-function has(i,b){if((i.badges||[]).indexOf(b.id)>-1)return true;if(i.k!=='server')return false;
- if(b.id==='first')return !!firstSet(FIRST_N)[i.id];if(b.rule==='first')return !!firstSet(b.N||100)[i.id];
- if(b.id==='top')return i.reviews.length>=3&&+avg(i)>=4.5;
- if(b.id==='active')return (i.members>0&&i.online/i.members>=.15)||Date.now()-i.bumpAt<24*H;return false}
-function bl(i){return all().filter(function(b){return has(i,b)})}
-function bds(i){var l=bl(i);return l.length?'<span class="bds">'+l.map(bsvg).join('')+'</span>':''}
-function ui(){$('#login').textContent=S.admin?'Déconnexion':'Connexion';$('#adm').hidden=!S.admin}
-function login(){if(S.admin){S.admin=false;try{localStorage.removeItem(KEY+'-admin')}catch(e){}ui();toast('Déconnecté.');return}
- openM('Connexion','<label>E-mail ou ID Discord<input id="lg" autocomplete="username"></label><div class="hint">Démo : la vérification se fait dans ce navigateur. Avec la connexion Discord et la base de données, elle sera sécurisée côté serveur.</div><button class="btn" id="lgo">Se connecter</button>');
- $('#lgo').onclick=function(){var v=$('#lg').value.trim().toLowerCase();if(v&&((ADMIN.email&&v===ADMIN.email.toLowerCase())||(ADMIN.discord&&v===String(ADMIN.discord)))){S.admin=true;if(!S.pseudo)S.pseudo=ADMIN.pseudo;try{localStorage.setItem(KEY+'-admin','1')}catch(e){}save();closeM();ui();toast('Connecté en administrateur.')}else toast('Compte non reconnu.')}}
-function adminPanel(){
- openM('Administration','<div class="hint">Zone visible uniquement par l’administrateur. Pour retoucher un profil ou attribuer des badges, ouvre sa page.</div>'+reps()+'<h3>Badges</h3>'+all().map(function(b){return '<div class="rev" style="display:flex;gap:10px;align-items:center">'+bsvg(b)+'<div style="flex:1"><b>'+esc(b.n)+'</b><div class="hint">'+esc(b.d)+(b.rule==='first'?' (auto : '+(b.N||100)+' premiers serveurs)':'')+'</div></div>'+(b.img?'<button class="btn g" data-del="'+b.id+'">Supprimer</button>':'')+'</div>'}).join('')+
- '<h3>Créer un badge</h3><label>Nom<input id="bn" maxlength="24"></label><label>Description (comment on l’obtient)<input id="bdc" maxlength="120"></label><label>Image (PNG, JPG ou GIF, 200 Ko max)<input id="bi" type="file" accept="image/*"></label><label>Attribution<select id="br"><option value="manual">Manuelle : je choisis les serveurs</option><option value="first">Automatique : les N premiers serveurs</option></select></label><label>N (si automatique)<input id="bnn" type="number" min="1" value="100"></label><button class="btn" id="bgo">Créer le badge</button>',true);
- var img='';$('#bi').onchange=function(){var f=this.files[0];if(!f)return;if(f.size>200000){toast('Image trop lourde (200 Ko maximum).');this.value='';return}var r=new FileReader();r.onload=function(){img=r.result};r.readAsDataURL(f)};
- $('#bgo').onclick=function(){var n=$('#bn').value.trim(),d=$('#bdc').value.trim();if(n.length<2||d.length<5||!img){toast('Nom, description et image sont obligatoires.');return}
-  S.cb.push({id:'c'+Date.now(),n:n,d:d,img:img,rule:$('#br').value,N:Math.max(1,+$('#bnn').value||100)});save();render();adminPanel();toast('Badge créé.')};
- $('#mbd').onclick=function(e){var x=e.target.dataset&&e.target.dataset.del;if(x){S.cb=S.cb.filter(function(b){return b.id!==x});S.items.forEach(function(i){i.badges=(i.badges||[]).filter(function(y){return y!==x})});save();render();adminPanel()}}}
-function mem(v){return v<=40?v*25:v<=70?1000+(v-40)*200:7000+(v-70)*3100}
-function mlab(v){return fmt(mem(v))+(v>=100?'+':'')}
-function renderSearch(){var f=S.sf,l=S.posts.filter(function(p){return !f||p.type===f}).sort(function(a,b){return b.d-a.d});
- $('#srch').innerHTML='<h2>Recherches <small>Recrutements et partenariats publiés par les propriétaires de serveurs</small></h2><div class="chips">'+[['','Toutes'],['staff','Recrutement'],['partner','Partenariats']].map(function(c){return '<button class="chip'+(f===c[0]?' on':'')+'" data-sf="'+c[0]+'">'+c[1]+'</button>'}).join('')+'<button class="btn" id="np" style="margin-left:auto">Publier une recherche</button></div><div class="grid">'+(l.map(function(p){var s=find(p.sid);
-  return '<article class="card" data-id="'+p.sid+'" style="padding:18px;gap:10px"><div class="tags"><span class="tg" style="cursor:default">'+(p.type==='staff'?'Recrutement':'Partenariat')+'</span>'+(p.role?'<span class="tg" style="cursor:default">'+esc(p.role)+'</span>':'')+'</div><h3>'+esc(p.title)+'</h3><div class="dsc" style="-webkit-line-clamp:6">'+md(p.desc)+'</div>'+(p.type==='partner'?'<div class="meta"><span>Serveurs de <b>'+fmt(p.min)+'</b> à <b>'+fmt(p.max)+'</b> membres</span></div>':'')+'<div class="meta"><span>Contact : <b>'+esc(p.pseudo)+'</b></span><span>Serveur : <b>'+(s?esc(s.name):'?')+'</b></span></div><div class="act"><button class="btn" data-a="open">Voir le serveur</button></div></article>'}).join('')||'<div class="empty">Aucune recherche pour le moment.</div>')+'</div>'}
-function postForm(){var mine=S.items.filter(function(i){return i.k==='server'&&i.owner===S.me});
- if(!mine.length){toast('Ajoutez d’abord votre serveur pour publier une recherche.');document.querySelector('.tab[data-k=server]').click();addForm();return}
- openM('Publier une recherche','<label>Type<select id="pt"><option value="staff">Recrutement de staff</option><option value="partner">Recherche de partenariat</option></select></label><label>Votre serveur<select id="psv">'+mine.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+'</option>'}).join('')+'</select></label><label>Titre<input id="ptl" maxlength="60"></label><label>Poste recherché<input id="pr" maxlength="40" placeholder="Modérateur, graphiste…"></label>'+
- '<label>Description (le format Discord fonctionne : **gras**, __souligné__, ~~barré~~)<textarea id="pd" rows="6" maxlength="2000"></textarea></label>'+
- '<div id="ps" hidden><label>Membres minimum : <b id="pmn">0</b><input type="range" id="smn" min="0" max="100" value="0"></label><label>Membres maximum : <b id="pmx">'+mlab(60)+'</b><input type="range" id="smx" min="0" max="100" value="60"></label></div>'+
- '<label>Votre pseudo Discord (contact)<input id="pp" maxlength="32" value="'+esc(S.pseudo)+'"></label><div class="hint">Le bot Nexil devra aussi être présent sur votre serveur (vérifié plus tard).</div><button class="btn" id="pgo">Publier</button>');
- function sync(){var t=$('#pt').value;$('#pr').parentNode.hidden=t!=='staff';$('#ps').hidden=t!=='partner'}sync();$('#pt').onchange=sync;
- function sl(e){var a=$('#smn'),b=$('#smx');if(+a.value>+b.value){if(e&&e.target===a)b.value=a.value;else a.value=b.value}$('#pmn').textContent=mlab(+a.value);$('#pmx').textContent=mlab(+b.value)}$('#smn').oninput=sl;$('#smx').oninput=sl;
- $('#pgo').onclick=function(){var t=$('#pt').value,ti=$('#ptl').value.trim(),d=$('#pd').value.trim(),p=$('#pp').value.trim();if(ti.length<3||d.length<10||p.length<2){toast('Titre, description (10 caractères minimum) et pseudo sont obligatoires.');return}
-  S.pseudo=p;S.posts.push({id:Date.now(),type:t,sid:+$('#psv').value,title:ti,desc:d,role:t==='staff'?$('#pr').value.trim():'',min:mem(+$('#smn').value),max:mem(+$('#smx').value),pseudo:p,d:Date.now()});save();closeM();render();toast('Recherche publiée.')}}
-function dcard(i){return '<article class="card dc"><div class="ban" style="height:170px;background-image:'+bg(i,'b')+'"></div><div class="av" style="background-image:'+bg(i,'l')+'">'+(i.logo?'':esc(i.name.charAt(0)))+'</div><div class="cb"><h3 style="font-size:20px">'+esc(i.name)+bds(i)+'</h3><div class="dsc" style="-webkit-line-clamp:6">'+md(i.desc)+'</div><div class="tags">'+i.tags.map(function(t){return '<span class="tg" style="cursor:default">'+esc(t)+'</span>'}).join('')+'</div><div class="meta"><span><span class="dot"></span><b>'+fmt(i.online)+'</b> en ligne</span><span><b>'+fmt(i.members)+'</b> membres</span><span><b>'+i.votes+'</b> votes</span><span>★ <b>'+avg(i)+'</b></span></div></div></article>'}
-function discover(){var l=S.items.filter(function(i){return i.k==='server'});if(!l.length){toast('Aucun serveur à découvrir.');return}
+function detail(m){
+ var cmds=m.commands.map(cmdByName).filter(Boolean);
+ openM(m.name,'<div class="ban big" style="background-image:url('+banner(m)+')"></div><div class="tags" style="margin-top:6px"><span class="tg" style="cursor:default">'+esc(catName(m.cat))+'</span>'+m.tags.map(function(t){return '<span class="tg" data-tag="'+esc(t)+'">'+esc(t)+'</span>'}).join('')+'</div>'+
+ '<div class="md" style="font-size:15px">'+esc(m.desc)+'.</div><h3>Ce que fait ce module</h3><ul class="lst">'+m.features.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>'+
+ '<h3>Comment le régler</h3><div class="hint" style="font-size:13.5px">Dans Discord : <code>/config</code> &gt; <b>'+esc(catName(m.cat))+'</b> &gt; <b>'+esc(m.name)+'</b>. Il reste désactivé tant que tu ne cliques pas sur « Activer ».</div>'+
+ (cmds.length?'<h3>Commandes</h3>'+cmds.map(function(c){return '<div class="cmdrow"><code>'+esc(disp(c))+'</code><span>'+esc(c.desc)+'</span><button class="btn g" data-copy="'+esc(disp(c))+'">Copier</button></div>'}).join(''):'')+
+ '<div style="display:flex;gap:8px;margin-top:6px"><button class="btn" style="flex:1" data-a="addbot">Ajouter Nexil</button><button class="btn g" data-copy="/config">Copier /config</button></div>',true)}
+function discover(){var l=(DATA.modules||[]).slice();if(!l.length)return;
  for(var n=l.length-1;n>0;n--){var j=Math.floor(Math.random()*(n+1)),t=l[n];l[n]=l[j];l[j]=t}
  var ix=0,sx=0,dx=0,drag=false,ov=document.createElement('div');ov.className='ov on';
- ov.innerHTML='<div class="dsw"><div id="dcard"></div><div class="dbtn"><button class="btn g" id="dno" aria-label="Passer">✕</button><button class="btn" id="dyes" aria-label="Rejoindre">♥</button></div><div class="hint" style="text-align:center;margin-top:12px">Glisse à droite pour rejoindre · à gauche pour passer · flèches du clavier</div><button class="btn g" id="dxx" style="margin:12px auto 0;display:block">Quitter</button></div>';
+ ov.innerHTML='<div class="dsw"><div id="dcard"></div><div class="dbtn"><button class="btn g" id="dno" aria-label="Passer">✕</button><button class="btn" id="dyes" aria-label="Voir le détail">♥</button></div><div class="hint" style="text-align:center;margin-top:12px">Glisse à droite pour voir le détail · à gauche pour passer · flèches du clavier</div><button class="btn g" id="dxx" style="margin:12px auto 0;display:block">Quitter</button></div>';
  document.body.appendChild(ov);var c=ov.querySelector('#dcard');
- function show(){c.innerHTML=dcard(l[ix])}
- function go(yes){var i=l[ix];if(yes){if(/^https?:\/\//.test(i.invite))window.open(i.invite,'_blank','noopener');else toast('Ce serveur n’a pas encore de lien d’invitation.')}ix=(ix+1)%l.length;show()}
+ function show(){c.innerHTML=mcard(l[ix],true).replace('<div class="act">','<div class="act" style="display:none">')}
+ function go(yes){var m=l[ix];if(yes){end();detail(m);return}ix=(ix+1)%l.length;show()}
  function kd(e){if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(0);else if(e.key==='Escape')end()}
  function end(){document.removeEventListener('keydown',kd);ov.remove()}
  c.onpointerdown=function(e){drag=true;sx=e.clientX;dx=0;try{c.setPointerCapture(e.pointerId)}catch(x){}};
  c.onpointermove=function(e){if(!drag)return;dx=e.clientX-sx;var a=c.firstChild;a.style.transform='translateX('+dx+'px) rotate('+dx/25+'deg)';a.style.borderColor=dx>40?'var(--ok)':dx<-40?'#f87171':''};
  c.onpointerup=c.onpointercancel=function(){if(!drag)return;drag=false;if(dx>110)go(1);else if(dx<-110)go(0);else{c.firstChild.style.transform='';c.firstChild.style.borderColor=''}};
  ov.querySelector('#dno').onclick=function(){go(0)};ov.querySelector('#dyes').onclick=function(){go(1)};ov.querySelector('#dxx').onclick=end;document.addEventListener('keydown',kd);show()}
-document.addEventListener('click',function(e){var f=e.target.closest('[data-sf]');if(f){S.sf=f.dataset.sf;renderSearch();return}if(e.target.closest('#np'))postForm()});
 
-var LEGAL={editeur:'Mathis (identité complète communiquée à l’hébergeur)',statut:'Particulier, édition non professionnelle',adresse:'Essonne (91). Adresse complète tenue à la disposition des autorités par l’hébergeur',email:'mathismtz.pro@gmail.com',donnees:'Supabase (base de données), serveurs situés en Allemagne (Union européenne)',directeur:'Mathis',hebergeur:'Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com)',maj:'27 novembre 2026'};
-function L(t){return t.replace(/\{(\w+)\}/g,function(m,k){var v=LEGAL[k];return v==null?m:(v.charAt(0)==='['?'<mark>'+esc(v)+'</mark>':esc(v))})}
+/* ---------- pages légales ---------- */
+var LEGAL={editeur:'Mathis (éditeur non professionnel)',statut:'Particulier, domicilié en France (département 91)',email:CONFIG.contact,directeur:'Mathis',hebergeur:'Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com)',maj:'5 décembre 2026'};
+function L(t){return t.replace(/\{(\w+)\}/g,function(m,k){var v=LEGAL[k];return v==null?m:esc(v)})}
 function enc(t){return '<details class="enc" open><summary>💡 Expliqué simplement</summary><p>'+t+'</p></details>'}
 var DOCS={
-mentions:{t:'Mentions légales',c:enc('La loi française oblige un site à dire qui l’édite, qui l’héberge et comment le contacter. Tu trouves ici ces informations, et le statut de Nexil par rapport à Discord.')+`<h3>Éditeur du site</h3><p>{editeur} · {statut}<br>{adresse}<br>Contact : {email}<br>Directeur de la publication : {directeur}</p><h3>Hébergement</h3><p>Site : {hebergeur}<br>Données : {donnees}</p><h3>Nature du service</h3><p>Nexil est un annuaire gratuit de serveurs et de bots Discord francophones. Les fiches, descriptions et avis sont publiés par les utilisateurs, sous leur seule responsabilité. Nexil agit comme hébergeur de ces contenus au sens de l’article 6 de la loi pour la confiance dans l’économie numérique (LCEN) : il retire promptement tout contenu manifestement illicite dont il a connaissance (voir « Signaler un contenu »).</p><h3>Non-affiliation</h3><p>Nexil est un service indépendant. Il n’est ni affilié à Discord Inc., ni parrainé, ni approuvé par elle. « Discord » est une marque de Discord Inc.</p><h3>Propriété intellectuelle</h3><p>Le nom, le logo et le design de Nexil sont protégés. Les contenus publiés (textes, logos, bannières) restent la propriété de leurs auteurs, qui accordent à Nexil le droit de les afficher sur le site. Toute autre reproduction nécessite une autorisation.</p><h3>Liens externes</h3><p>Les invitations mènent vers Discord ou vers des sites tiers que Nexil ne contrôle pas.</p><h3>Droit applicable</h3><p>Droit français. Dernière mise à jour : {maj}.</p>`},
-privacy:{t:'Politique de confidentialité',c:enc('Aujourd’hui, cette démo n’envoie rien : tout reste dans ton navigateur. Quand la connexion Discord sera active, on traitera seulement ce qui sert au service (ton identifiant Discord, ton pseudo, tes votes et avis). Pas de publicité, pas de revente de données, et tu peux tout demander ou faire supprimer.')+`<h3>Responsable du traitement</h3><p>{editeur} · {email}</p><h3>Données traitées</h3><ul><li><b>Version actuelle (démo) :</b> ce que tu saisis (fiches, avis, pseudo) est enregistré uniquement dans ton navigateur et n’est pas transmis à Nexil.</li><li><b>Service complet (prévu) :</b> identifiant, pseudo et avatar Discord, e-mail si tu le donnes, liste des serveurs que tu gères (pour vérifier que tu en es propriétaire), votes, avis, signalements, et journaux techniques (adresse IP, date) pour la sécurité.</li></ul><h3>Finalités et bases légales</h3><ul><li>Fournir l’annuaire, les votes, les ups et les avis : exécution du service (art. 6.1.b RGPD).</li><li>Lutter contre les abus, la fraude et les votes truqués : intérêt légitime (art. 6.1.f).</li><li>Répondre aux obligations légales, notamment la conservation des données de connexion : obligation légale (art. 6.1.c).</li></ul><h3>Durées de conservation</h3><p>Données de compte : tant que le compte existe, puis suppression sous 30 jours après ta demande. Journaux techniques : 12 mois maximum. Signalements : 12 mois après traitement.</p><h3>Destinataires et transferts</h3><p>Les données du service sont stockées par Supabase sur des serveurs situés en Allemagne (Union européenne). Elles sont accessibles à l’équipe Nexil et à ses prestataires techniques (hébergeur du site, Supabase, Discord pour la connexion). Elles ne sont pas vendues. Le site est servi par Vercel Inc. (États-Unis) et la connexion passe par Discord : ces services peuvent impliquer un transfert hors de l’Union européenne, encadré par les garanties prévues par le RGPD (clauses contractuelles types ou décision d’adéquation). Les polices d’écriture sont chargées depuis Google Fonts : ton adresse IP est alors transmise à Google.</p><h3>Tes droits</h3><p>Accès, rectification, effacement, limitation, opposition, portabilité, retrait du consentement et directives après décès : écris à {email}. Tu peux aussi saisir la CNIL (cnil.fr/plaintes).</p><h3>Mineurs</h3><p>Le service est réservé aux personnes de 15 ans ou plus, ou ayant l’accord d’un parent.</p><p>Dernière mise à jour : {maj}.</p>`},
-cgu:{t:'Conditions d’utilisation',c:enc('En utilisant Nexil, tu acceptes ces règles : publie des infos vraies, ne triche pas sur les votes, n’affiche pas de contenu illégal. Si tu enfreins les règles, ta fiche peut être retirée.')+`<h3>1. Objet</h3><p>Nexil permet de découvrir, voter pour, « up » et commenter des serveurs et bots Discord francophones. L’accès est gratuit.</p><h3>2. Compte</h3><p>Certaines actions (ajouter un serveur, up, publier une recherche) demandent une connexion. Tu es responsable de ton compte. Seul le propriétaire d’un serveur peut l’ajouter et l’up.</p><h3>3. Contenus publiés</h3><p>Tu garantis que les informations sont exactes, que le lien d’invitation est valide et que tu as les droits sur les textes et images. Sont interdits : contenus haineux, discriminatoires ou violents, harcèlement, pédopornographie, apologie du terrorisme, arnaques et hameçonnage, piratage, contenus sexuels explicites, usurpation d’identité, atteinte aux droits d’autrui.</p><h3>4. Votes, ups et avis</h3><p>Il est interdit de manipuler le classement : comptes multiples, robots, votes achetés ou échangés. Les avis doivent être sincères, sans insulte ni diffamation.</p><h3>5. Badges</h3><p>Les badges sont attribués selon les règles affichées sur chaque badge et peuvent être retirés si les conditions ne sont plus remplies ou en cas de manquement.</p><h3>6. Modération</h3><p>Nexil peut retirer un contenu, masquer une fiche ou suspendre un compte qui enfreint ces conditions, avec information de l’intéressé et possibilité de contester sa décision en écrivant à {email}.</p><h3>7. Responsabilité</h3><p>Nexil est fourni « en l’état ». Les serveurs et bots listés sont indépendants : Nexil ne contrôle pas leur contenu et ne peut garantir leur qualité ni leur sécurité.</p><h3>8. Modification et droit applicable</h3><p>Ces conditions peuvent évoluer ; la date de mise à jour fait foi. Droit français. Dernière mise à jour : {maj}.</p>`},
-cookies:{t:'Cookies et stockage local',c:enc('Nexil n’utilise aucun cookie de publicité ni de mesure d’audience. Le site garde seulement dans ton navigateur ce dont il a besoin pour fonctionner. Tu peux l’effacer quand tu veux.')+`<h3>Ce qui est enregistré</h3><ul><li><b>nexil-v1</b> : les données de la démo (fiches, votes, avis).</li><li><b>nexil-v1-me</b> : un identifiant aléatoire anonyme, pour reconnaître tes propres fiches.</li><li><b>nexil-v1-admin</b> : session d’administration (administrateur uniquement).</li></ul><h3>Consentement</h3><p>Ces éléments sont strictement nécessaires au fonctionnement du service demandé : ils ne nécessitent pas de bandeau de consentement. Si un outil de mesure d’audience ou de publicité est ajouté un jour, ton accord sera demandé avant tout dépôt.</p><h3>Les effacer</h3><p>Dans les réglages de ton navigateur, supprime les données du site. Tes fiches et votes de la démo seront perdus.</p><h3>Services tiers</h3><p>Les polices viennent de Google Fonts (voir la politique de confidentialité).</p>`},
-engage:{t:'Nos engagements',c:enc('Ce que Nexil promet, en clair. Ces engagements sont rédigés pour respecter le RGPD, la LCEN et les règles européennes sur les services numériques, mais ils ne remplacent pas l’avis d’un juriste.')+`<ul><li>✅ <b>Aucune publicité, aucun traceur</b> : le classement dépend des votes, des ups et des avis.</li><li>✅ <b>Aucune revente de données</b> personnelles.</li><li>✅ <b>Un signalement, une réponse</b> : tout contenu signalé est examiné, et retiré s’il est manifestement illicite.</li><li>✅ <b>Des badges transparents</b> : chaque badge explique comment il s’obtient.</li><li>✅ <b>Tes droits respectés</b> : accès, rectification, suppression sur simple demande.</li><li>✅ <b>Indépendance</b> : Nexil n’est pas affilié à Discord Inc.</li></ul>`},
-aide:{t:'Comprendre ces documents',c:function(){return enc('Ces pages sont obligatoires ou recommandées pour un site comme Nexil. Voici à quoi chacune sert.')+`<ul><li><b>Mentions légales</b> : qui est derrière le site et qui l’héberge.</li><li><b>Politique de confidentialité</b> : quelles données sont utilisées, pourquoi, combien de temps, et comment exercer tes droits.</li><li><b>Conditions d’utilisation</b> : les règles du jeu pour publier, voter et commenter.</li><li><b>Cookies et stockage local</b> : ce que le site garde dans ton navigateur.</li><li><b>Signaler un contenu</b> : prévenir l’équipe d’un contenu illégal ou abusif.</li><li><b>Nos engagements</b> : le résumé de nos promesses.</li></ul>`+['mentions','privacy','cgu','cookies','signaler','engage'].map(function(k){return '<button class="btn g" style="margin:4px 6px 0 0" data-lg="'+k+'">'+(k==='signaler'?'Signaler un contenu':DOCS[k].t)+'</button>'}).join('')}}};
-var MOTIFS=['Contenu illicite (haine, violence, arnaque…)','Droits d’auteur ou usurpation','Informations fausses ou trompeuses','Votes ou avis truqués','Autre'];
-function legal(k,sid){
- if(k==='signaler'){openM('Signaler un contenu','<div class="lgd">'+enc('Un contenu te semble illégal ou abusif ? Dis-nous lequel et pourquoi. L’équipe l’examine et le retire s’il est manifestement illicite.')+'</div><label>Contenu concerné<select id="rst">'+S.items.map(function(i){return '<option value="'+i.id+'"'+(i.id==sid?' selected':'')+'>'+esc(i.name)+'</option>'}).join('')+'<option value="0">Autre / général</option></select></label><label>Motif<select id="rsm">'+MOTIFS.map(function(m){return '<option>'+esc(m)+'</option>'}).join('')+'</select></label><label>Explications (précisez où et pourquoi)<textarea id="rsd" rows="4" maxlength="1000"></textarea></label><label>Votre e-mail (facultatif, pour vous répondre)<input id="rse" type="email" maxlength="80"></label><button class="btn" id="rsg">Envoyer le signalement</button>',true);
-  $('#rsg').onclick=function(){var d=$('#rsd').value.trim();if(d.length<10){toast('Expliquez le problème en 10 caractères minimum.');return}var it=find($('#rst').value);
-   S.reports.push({id:Date.now(),sid:+$('#rst').value,name:it?it.name:'Général',m:$('#rsm').value,d:d,e:$('#rse').value.trim(),t:Date.now()});save();closeM();toast('Signalement enregistré. Merci.')};return}
+mentions:{t:'Mentions légales',c:enc('La loi française oblige un site à dire qui l’édite, qui l’héberge et comment le contacter. Tu trouves ici ces informations, et le statut de Nexil par rapport à Discord.')+'<h3>Éditeur du site et du bot</h3><p>{editeur} · {statut}<br>Contact : {email}<br>Directeur de la publication : {directeur}<br>Éditeur non professionnel : conformément à l’article 6, III, 2 de la loi pour la confiance dans l’économie numérique (LCEN), son identité complète est communiquée à l’hébergeur.</p><h3>Hébergeur du site</h3><p>{hebergeur}</p><h3>Nature du service</h3><p>Nexil est un bot Discord de gestion (accueil, modération, tickets, niveaux, logs…) et son site de présentation. Le site ne publie aucun contenu d’utilisateur.</p><h3>Non-affiliation</h3><p>Nexil est un service indépendant. Il n’est ni affilié à Discord Inc., ni parrainé, ni approuvé par elle. « Discord » est une marque de Discord Inc.</p><h3>Propriété intellectuelle</h3><p>Le nom, le logo, les bannières et le design de Nexil sont protégés. Toute reproduction nécessite une autorisation.</p><h3>Liens externes</h3><p>Les boutons d’invitation et de support mènent vers Discord, que Nexil ne contrôle pas.</p><h3>Droit applicable</h3><p>Droit français. Dernière mise à jour : {maj}.</p>'},
+privacy:{t:'Politique de confidentialité',c:enc('Le site ne collecte rien. Le bot, lui, ne garde que ce dont ses modules ont besoin (réglages, niveaux, compteurs, sanctions, transcripts de tickets), jamais le contenu de tes messages en dehors des tickets. Pas de publicité, pas de revente, et tu peux demander la suppression.')+'<h3>Responsable du traitement</h3><p>{editeur} · {email}</p><h3>Sur le site</h3><ul><li>Aucun formulaire, aucun compte, aucun cookie, aucune mesure d’audience.</li><li>Comme tout hébergeur, Vercel journalise techniquement les connexions (adresse IP, date) pour la sécurité.</li><li>Les polices sont chargées depuis Google Fonts : cela transmet ton adresse IP à Google.</li></ul><h3>Dans le bot : données traitées</h3><ul><li><b>Réglages du serveur</b> (messages, salons, rôles choisis par les administrateurs) : tant que le bot est sur le serveur.</li><li><b>Niveaux et statistiques</b> : identifiant Discord, XP, nombre de messages et temps en vocal par jour. Jamais le contenu des messages.</li><li><b>Modération</b> : avertissements et sanctions (membre, modérateur, motif, date).</li><li><b>Invitations</b> : qui a invité qui, pour les compteurs d’invitations.</li><li><b>Tickets</b> : le déroulé d’un ticket (transcript), uniquement si le module est activé.</li><li><b>En mémoire seulement</b> : le dernier message supprimé d’un salon, gardé 10 minutes pour la commande /snipe, puis effacé.</li></ul><h3>Finalités et bases légales</h3><ul><li>Faire fonctionner les modules demandés par les administrateurs : exécution du service (art. 6.1.b RGPD).</li><li>Sécurité et lutte contre les abus (anti-spam, raids, comptes piratés) : intérêt légitime (art. 6.1.f).</li></ul><h3>Destinataires et hébergement</h3><p>Les données sont stockées chez Supabase (serveurs en Allemagne, Union européenne). Aucune revente, aucune cession à des tiers publicitaires.</p><h3>Durée</h3><p>Tant que le bot est présent sur le serveur concerné, puis suppression sur demande.</p><h3>Tes droits</h3><p>Accès, rectification, effacement, opposition, limitation : écris à {email}. Tu peux aussi saisir la CNIL (cnil.fr). Les administrateurs d’un serveur restent responsables d’informer leurs membres des modules qu’ils activent (logs, sanctions, tickets).</p><h3>Âge minimum</h3><p>Nexil suit les règles de Discord : le service est réservé aux personnes ayant l’âge minimal requis par Discord dans leur pays.</p>'},
+cgu:{t:'Conditions d’utilisation',c:enc('En ajoutant Nexil à un serveur, tu acceptes ces règles : respecte les conditions de Discord, n’utilise pas le bot pour nuire, et informe tes membres des modules que tu actives. Le bot est gratuit et fourni sans garantie de disponibilité.')+'<h3>1. Objet</h3><p>Nexil fournit des outils de gestion de serveur Discord, configurables par les administrateurs.</p><h3>2. Respect de Discord</h3><p>L’utilisateur respecte les Conditions d’utilisation et les Règles de la communauté de Discord. Le bot ne doit servir ni au harcèlement, ni à la fraude, ni à contourner les règles de Discord.</p><h3>3. Responsabilité des administrateurs</h3><p>Les administrateurs choisissent les modules et leurs réglages. Ils sont responsables de l’usage qu’ils en font sur leur serveur, notamment d’informer leurs membres (règlement, logs, sanctions automatiques) et des décisions de modération.</p><h3>4. Disponibilité</h3><p>Le service est fourni « en l’état », gratuitement, sans garantie de disponibilité continue. Des interruptions, mises à jour ou évolutions peuvent avoir lieu.</p><h3>5. Suspension</h3><p>L’accès au bot peut être suspendu pour un serveur qui l’utilise en violation de ces conditions ou de celles de Discord.</p><h3>6. Responsabilité</h3><p>Dans la limite permise par la loi, Nexil ne répond pas des dommages indirects liés à l’usage ou à l’indisponibilité du bot. Les sanctions appliquées par le bot le sont à la demande des réglages choisis par les administrateurs.</p><h3>7. Modifications</h3><p>Ces conditions peuvent évoluer ; la date de mise à jour figure dans les mentions légales. Contact : {email}.</p>'},
+cookies:{t:'Cookies et stockage local',c:enc('Ce site n’utilise aucun cookie et ne garde rien dans ton navigateur. Rien à accepter, rien à refuser.')+'<h3>Ce que le site garde</h3><p>Rien : ni cookie, ni stockage local, ni traceur publicitaire, ni mesure d’audience.</p><h3>Services tiers chargés</h3><ul><li><b>Google Fonts</b> : polices d’écriture. Ton navigateur contacte Google pour les télécharger.</li><li><b>Vercel</b> : hébergement du site (journaux techniques standards).</li></ul>'},
+engage:{t:'Nos engagements',c:enc('Les promesses de Nexil, en clair.')+'<ul class="lst"><li><b>Rien ne s’active sans toi</b> : chaque module est désactivé par défaut.</li><li><b>Pas de contenu de messages conservé</b> : seuls les compteurs, les réglages, les sanctions et les tickets que tu actives sont enregistrés.</li><li><b>Pas de publicité, pas de revente de données.</b></li><li><b>Gratuit et sans compte</b> pour consulter le site.</li><li><b>Tes droits respectés</b> : accès, rectification, suppression sur simple demande.</li><li><b>Indépendance</b> : Nexil n’est pas affilié à Discord Inc.</li></ul>'},
+aide:{t:'Comprendre ces documents',c:function(){return enc('Ces pages sont obligatoires ou recommandées pour un site et un bot comme Nexil. Voici à quoi chacune sert.')+'<ul class="lst"><li><b>Mentions légales</b> : qui est derrière le site et qui l’héberge.</li><li><b>Politique de confidentialité</b> : quelles données sont utilisées, pourquoi, combien de temps, et comment exercer tes droits.</li><li><b>Conditions d’utilisation</b> : les règles du jeu pour utiliser le bot.</li><li><b>Cookies et stockage local</b> : ce que le site garde dans ton navigateur (rien).</li><li><b>Contact et signalement</b> : prévenir l’équipe d’un problème ou d’un abus.</li><li><b>Nos engagements</b> : le résumé de nos promesses.</li></ul>'+['mentions','privacy','cgu','cookies','signaler','engage'].map(function(k){return '<button class="btn g" style="margin:4px 6px 0 0" data-lg="'+k+'">'+(k==='signaler'?'Contact et signalement':DOCS[k].t)+'</button>'}).join('')}}};
+function legal(k){
+ if(k==='signaler'){openM('Contact et signalement','<div class="lgd">'+enc('Un problème avec le bot, un abus, une demande sur tes données ? Écris-nous avec un maximum de détails : l’identifiant du serveur, la commande ou le module concerné, et ce qui s’est passé.')+'<h3>Adresse de contact</h3><p>'+esc(CONFIG.contact)+'</p></div><a class="btn" style="text-align:center" href="mailto:'+esc(CONFIG.contact)+'?subject=Nexil%20%3A%20signalement">Écrire un e-mail</a>',true);return}
  var x=DOCS[k];if(!x)return;openM(x.t,'<div class="lgd">'+L(typeof x.c==='function'?x.c():x.c)+'</div>',true)}
-function reps(){if(!S.reports.length)return '<h3>Signalements</h3><div class="hint">Aucun signalement.</div>';
- return '<h3>Signalements ('+S.reports.length+')</h3>'+S.reports.slice().reverse().map(function(r){return '<div class="rev"><b>'+esc(r.name)+'</b> · '+esc(r.m)+'<small>'+ago(Date.now()-r.t)+'</small><div>'+esc(r.d)+'</div>'+(r.e?'<div class="hint">'+esc(r.e)+'</div>':'')+'<button class="btn g" data-rd="'+r.id+'" style="margin-top:6px">Traité</button></div>'}).join('')}
-document.addEventListener('click',function(e){var l=e.target.closest('[data-lg]');if(l){legal(l.dataset.lg,l.dataset.sid);return}var r=e.target.dataset&&e.target.dataset.rd;if(r&&S.admin){S.reports=S.reports.filter(function(x){return x.id!=r});save();adminPanel()}});
-$('#disc').onclick=discover;$('#login').onclick=login;$('#adm').onclick=adminPanel;ui();
-render();setInterval(render,60000);
+
+/* ---------- événements ---------- */
+document.addEventListener('click',function(e){
+ var cp=e.target.closest('[data-copy]');if(cp){copy(cp.dataset.copy);return}
+ var lg=e.target.closest('[data-lg]');if(lg){legal(lg.dataset.lg);return}
+ var f=e.target.closest('[data-f]');if(f){var k=f.dataset.f;S[k]=f.dataset.v;render();return}
+ var t=e.target.closest('[data-tag]');if(t){closeM();S.q=t.dataset.tag;S.cat='';S.sec='';S.perm='';go('modules',true);return}
+ var b=e.target.closest('[data-a]');if(b){var a=b.dataset.a,card=b.closest('.card');
+  if(a==='addbot')addBot();else if(a==='sup2')support();else if(a==='cfg')copy('/config');else if(a==='gomods')go('modules');
+  else if(a==='open'&&card){var m=modById(card.dataset.id);if(m)detail(m)}
+  else if(a==='cmds'&&card){var mm=modById(card.dataset.id);S.q='';S.cat='';S.perm='';S.sec=mm?mm.id:'';go('commands',true)}
+  else if(a==='copy'&&card){var c=cmdByName(card.dataset.n);if(c)copy(disp(c))}
+  else if(a==='mod'&&card){var c2=cmdByName(card.dataset.n),m2=c2&&modById(c2.module);if(m2)detail(m2)}
+  return}
+ if(e.target.closest('.tab')){go(e.target.closest('.tab').dataset.k)}
+});
+function go(tab,keep){if(!keep){S.q='';S.cat='';S.sec='';S.perm=''}S.tab=tab;$('#q').value=S.q;try{history.replaceState(null,'','#'+tab)}catch(x){}render();window.scrollTo({top:0,behavior:'smooth'})}
+$('#mx').onclick=closeM;$('#ov').addEventListener('click',function(e){if(e.target.id==='ov')closeM()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeM()});
+$('#q').oninput=function(){S.q=this.value;render()};$('#go').onclick=function(){S.q=$('#q').value;render();$('#list').scrollIntoView({behavior:'smooth'})};
+document.addEventListener('change',function(e){if(e.target.id==='sort'){S.sort=e.target.value;render()}});
+$('#add').onclick=addBot;$('#sup').onclick=support;$('#sup').hidden=!CONFIG.support;$('#disc').onclick=discover;
+window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(/^(modules|commands|start)$/.test(h)&&h!==S.tab){S.tab=h;render()}});
+
+/* ---------- curseur (identique à l'annuaire) ---------- */
+var cd=$('#cd'),cr=$('#cr'),x=0,y=0,rx=0,ry=0;
+if(matchMedia('(pointer:fine)').matches){
+ document.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;cd.style.transform='translate('+x+'px,'+y+'px)';cr.classList.toggle('h',!!e.target.closest('button,a,input,textarea,select,label,.card,.tg'))});
+ (function loop(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;cr.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop)})()}
+
+/* ---------- données : copie intégrée + rafraîchissement depuis commands.json ---------- */
+var h0=location.hash.slice(1);if(/^(modules|commands|start)$/.test(h0))S.tab=h0;
+render();
+if(location.protocol.indexOf('http')===0){fetch('commands.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){if(d&&d.modules&&d.commands){DATA=d;render()}}).catch(function(){})}
 })();
 </script>
 </body>

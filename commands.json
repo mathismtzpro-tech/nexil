@@ -1,0 +1,637 @@
+{
+ "generated": "2026-12-05",
+ "invite": {
+  "permissions": 1099780451574,
+  "scopes": "bot applications.commands"
+ },
+ "categories": [
+  {
+   "id": "accueil",
+   "name": "Accueil",
+   "desc": "Arrivée, départ, rôle automatique, règlement, invitations"
+  },
+  {
+   "id": "moderation",
+   "name": "Modération",
+   "desc": "Sanctions, sécurité, salon piège, logs"
+  },
+  {
+   "id": "support",
+   "name": "Support",
+   "desc": "Tickets et messages personnalisés"
+  },
+  {
+   "id": "communaute",
+   "name": "Communauté",
+   "desc": "Niveaux (les statistiques se consultent avec /stats)"
+  }
+ ],
+ "sections": [
+  {
+   "id": "general",
+   "name": "Général",
+   "desc": "Présentation et aide."
+  },
+  {
+   "id": "moderation",
+   "name": "Modération",
+   "desc": "Sanctions, nettoyage et avertissements."
+  },
+  {
+   "id": "levels",
+   "name": "Niveaux",
+   "desc": "Ton niveau et le classement du serveur."
+  },
+  {
+   "id": "stats",
+   "name": "Statistiques",
+   "desc": "Activité en messages et en vocal."
+  },
+  {
+   "id": "tickets",
+   "name": "Tickets",
+   "desc": "Demandes liées aux tickets."
+  },
+  {
+   "id": "config",
+   "name": "Administration",
+   "desc": "Configuration complète du bot."
+  }
+ ],
+ "modules": [
+  {
+   "id": "welcome",
+   "name": "Bienvenue",
+   "desc": "Message d’arrivée en salon ou en MP, ghost pings",
+   "cat": "accueil",
+   "banner": "bienvenue",
+   "tags": [
+    "arrivée",
+    "message"
+   ],
+   "features": [
+    "Message d’arrivée dans un salon ou en message privé",
+    "Embed personnalisable : titre, texte, bannière, vignette, pied de page",
+    "Variables : membre, serveur, nombre de membres, invitant…",
+    "Ghost pings : mention dans des salons, supprimée aussitôt",
+    "Aperçu avant d’activer"
+   ],
+   "commands": []
+  },
+  {
+   "id": "leave",
+   "name": "Départ",
+   "desc": "Message quand un membre quitte le serveur",
+   "cat": "accueil",
+   "banner": "depart",
+   "tags": [
+    "départ",
+    "message"
+   ],
+   "features": [
+    "Message dans un salon quand un membre quitte le serveur",
+    "Même éditeur que le message d’arrivée",
+    "Variable {days} : jours passés sur le serveur"
+   ],
+   "commands": []
+  },
+  {
+   "id": "autorole",
+   "name": "Rôle automatique",
+   "desc": "Rôles donnés à l’arrivée (membres et bots)",
+   "cat": "accueil",
+   "banner": "role-automatique",
+   "tags": [
+    "rôles",
+    "arrivée"
+   ],
+   "features": [
+    "Rôles distincts pour les membres et pour les bots",
+    "Délai réglable avant l’attribution",
+    "Âge minimal du compte",
+    "Attend la validation de l’écran de règles de Discord",
+    "Refuse les rôles administrateur par sécurité"
+   ],
+   "commands": []
+  },
+  {
+   "id": "rules",
+   "name": "Règlement",
+   "desc": "Règlement en embed avec bouton « J’accepte »",
+   "cat": "accueil",
+   "banner": "reglement",
+   "tags": [
+    "règlement",
+    "embed"
+   ],
+   "features": [
+    "Règlement en embed, avec un modèle prêt à l’emploi",
+    "Bannière, couleur et pied de page personnalisables",
+    "Bouton « J’accepte » : donne un rôle et peut en retirer un autre",
+    "« Mettre à jour » modifie le message déjà publié"
+   ],
+   "commands": []
+  },
+  {
+   "id": "invites",
+   "name": "Invitations",
+   "desc": "Qui a invité qui, compteurs",
+   "cat": "accueil",
+   "banner": "invitations",
+   "tags": [
+    "invitations"
+   ],
+   "features": [
+    "Qui a invité qui",
+    "Compteurs d’invitations par membre",
+    "Utilisable dans le message de bienvenue",
+    "Nécessite la permission « Gérer le serveur »"
+   ],
+   "commands": []
+  },
+  {
+   "id": "moderation",
+   "name": "Sanctions",
+   "desc": "Rôles staff, MP, sanctions automatiques",
+   "cat": "moderation",
+   "banner": "moderation",
+   "tags": [
+    "sanctions",
+    "staff"
+   ],
+   "features": [
+    "Rôles staff configurables",
+    "Bannissement, expulsion, sourdine et avertissements",
+    "Historique des avertissements en cas numérotés",
+    "Sanctions automatiques selon les avertissements",
+    "Message privé au membre sanctionné"
+   ],
+   "commands": [
+    "ban",
+    "clear",
+    "kick",
+    "mute",
+    "snipe",
+    "staff ajouter",
+    "staff retirer",
+    "unban",
+    "unmute",
+    "unwarn",
+    "warn",
+    "warns"
+   ]
+  },
+  {
+   "id": "security",
+   "name": "Sécurité",
+   "desc": "Anti-liens, spam, mentions, raid, bots",
+   "cat": "moderation",
+   "banner": "securite",
+   "tags": [
+    "anti-spam",
+    "protection"
+   ],
+   "features": [
+    "Anti-liens et anti-invitations",
+    "Anti-spam, anti-mentions de masse, anti-majuscules",
+    "Protection contre les raids",
+    "Contrôle des bots ajoutés",
+    "Chaque protection se règle séparément"
+   ],
+   "commands": []
+  },
+  {
+   "id": "trap",
+   "name": "Salon piège",
+   "desc": "Sanction automatique de qui écrit dans un salon piège",
+   "cat": "moderation",
+   "banner": "salon-piege",
+   "tags": [
+    "comptes piratés",
+    "bots"
+   ],
+   "features": [
+    "Un ou plusieurs salons pièges",
+    "Sanction au choix : bannissement, bannissement puis débannissement, expulsion ou sourdine",
+    "Mode test : tout est loggué, rien n’est sanctionné",
+    "Rôles exemptés ; les administrateurs ne sont jamais sanctionnés",
+    "Message privé au membre (option)"
+   ],
+   "commands": []
+  },
+  {
+   "id": "logs",
+   "name": "Logs",
+   "desc": "Journal du serveur : messages, membres, vocal…",
+   "cat": "moderation",
+   "banner": "logs",
+   "tags": [
+    "journal",
+    "salons"
+   ],
+   "features": [
+    "5 catégories : messages, membres, vocal, serveur, sanctions",
+    "Un salon par catégorie, activé séparément",
+    "Création automatique des salons dans une catégorie privée",
+    "Salons ignorés, bots inclus ou non",
+    "Modérateur affiché pour les bannissements"
+   ],
+   "commands": []
+  },
+  {
+   "id": "tickets",
+   "name": "Tickets",
+   "desc": "Panneaux, types, claim, archivage, transcripts",
+   "cat": "support",
+   "banner": "tickets",
+   "tags": [
+    "support"
+   ],
+   "features": [
+    "Panneaux avec plusieurs types de tickets",
+    "Prise en charge (claim), fermeture et archivage",
+    "Transcripts",
+    "Demande de fermeture par le membre"
+   ],
+   "commands": [
+    "request close"
+   ]
+  },
+  {
+   "id": "embeds",
+   "name": "Embeds",
+   "desc": "Messages personnalisés avec boutons",
+   "cat": "support",
+   "banner": "embeds",
+   "tags": [
+    "messages",
+    "boutons"
+   ],
+   "features": [
+    "Messages personnalisés : titre, texte, image, couleur",
+    "Boutons : donner un rôle, ouvrir un lien, ouvrir un ticket",
+    "Variables dans les réponses des boutons"
+   ],
+   "commands": []
+  },
+  {
+   "id": "levels",
+   "name": "Niveaux",
+   "desc": "XP, message de niveau, rôles récompenses",
+   "cat": "communaute",
+   "banner": "niveaux",
+   "tags": [
+    "xp",
+    "classement"
+   ],
+   "features": [
+    "XP gagnée en discutant",
+    "Message de niveau personnalisable",
+    "Rôles récompenses",
+    "Classement du serveur"
+   ],
+   "commands": [
+    "rank",
+    "top"
+   ]
+  },
+  {
+   "id": "stats",
+   "name": "Statistiques",
+   "desc": "Messages et vocal, jour par jour, avec graphique",
+   "cat": "communaute",
+   "banner": "statistiques",
+   "tags": [
+    "activité",
+    "graphique"
+   ],
+   "features": [
+    "Messages et temps passé en vocal, jour par jour",
+    "Graphique avec /stats",
+    "Seuls des compteurs sont conservés, jamais le contenu des messages"
+   ],
+   "commands": [
+    "stats"
+   ]
+  }
+ ],
+ "commands": [
+  {
+   "name": "help",
+   "desc": "Affiche les commandes du bot",
+   "params": [],
+   "section": "general",
+   "perm": "Tout le monde",
+   "module": ""
+  },
+  {
+   "name": "nexil",
+   "desc": "Présentation du bot",
+   "params": [],
+   "section": "general",
+   "perm": "Tout le monde",
+   "module": ""
+  },
+  {
+   "name": "ban",
+   "desc": "Bannit un membre (ou un utilisateur via son identifiant)",
+   "params": [
+    {
+     "n": "utilisateur",
+     "d": "Membre ou utilisateur",
+     "r": true
+    },
+    {
+     "n": "raison",
+     "d": "Motif (envoyé au membre en MP)",
+     "r": false
+    },
+    {
+     "n": "supprimer_jours",
+     "d": "Jours de messages à supprimer (0 à 7)",
+     "r": false
+    }
+   ],
+   "section": "moderation",
+   "perm": "Staff",
+   "module": "moderation"
+  },
+  {
+   "name": "clear",
+   "desc": "Supprime des messages dans ce salon",
+   "params": [
+    {
+     "n": "nombre",
+     "d": "Nombre de messages à supprimer (1 à 100)",
+     "r": true
+    },
+    {
+     "n": "membre",
+     "d": "Ne supprimer que ceux de ce membre",
+     "r": false
+    }
+   ],
+   "section": "moderation",
+   "perm": "Staff",
+   "module": "moderation"
+  },
+  {
+   "name": "kick",
+   "desc": "Expulse un membre",
+   "params": [
+    {
+     "n": "membre",
+     "d": "Membre à expulser",
+     "r": true
+    },
+    {
+     "n": "raison",
+     "d": "Motif (envoyé au membre en MP)",
+     "r": false
+    }
+   ],
+   "section": "moderation",
+   "perm": "Staff",
+   "module": "moderation"
+  },
+  {
+   "name": "mute",
+   "desc": "Met un membre en sourdine (timeout)",
+   "params": [
+    {
+     "n": "membre",
+     "d": "Membre",
+     "r": true
+    },
+    {
+     "n": "duree",
+     "d": "Durée : 30m, 2h, 1d (28 jours max)",
+     "r": true
+    },
+    {
+     "n": "raison",
+     "d": "Motif",
+     "r": false
+    }
+   ],
+   "section": "moderation",
+   "perm": "Staff",
+   "module": "moderation"
+  },
+  {
+   "name": "snipe",
+   "desc": "Affiche le dernier message supprimé dans ce salon",
+   "params": [],
+   "section": "moderation",
+   "perm": "Staff",
+   "module": "moderation"
+  },
+  {
+   "name": "staff ajouter",
+   "desc": "Donne le rôle staff à un membre",
+   "params": [
+    {
+     "n": "membre",
+     "d": "Membre",
+     "r": true
+    },
+    {
+     "n": "role",
+     "d": "Rôle staff (par défaut : le premier défini)",
+     "r": false
+    }
+   ],
+   "section": "moderation",
+   "perm": "Administrateurs",
+   "module": "moderation"
+  },
+  {
+   "name": "staff retirer",
+   "desc": "Retire le rôle staff à un membre",
+   "params": [
+    {
+     "n": "membre",
+     "d": "Membre",
+     "r": true
+    },
+    {
+     "n": "role",
+     "d": "Rôle staff (par défaut : le premier défini)",
+     "r": false
+    }
+   ],
+   "section": "moderation",
+   "perm": "Administrateurs",
+   "module": "moderation"
+  },
+  {
+   "name": "unban",
+   "desc": "Débannit un utilisateur",
+   "params": [
+    {
+     "n": "utilisateur",
+     "d": "Utilisateur à débannir",
+     "r": true
+    },
+    {
+     "n": "raison",
+     "d": "Motif",
+     "r": false
+    }
+   ],
+   "section": "moderation",
+   "perm": "Staff",
+   "module": "moderation"
+  },
+  {
+   "name": "unmute",
+   "desc": "Retire la sourdine d’un membre",
+   "params": [
+    {
+     "n": "membre",
+     "d": "",
+     "r": true
+    }
+   ],
+   "section": "moderation",
+   "perm": "Staff",
+   "module": "moderation"
+  },
+  {
+   "name": "unwarn",
+   "desc": "Retire un avertissement (par son numéro de cas)",
+   "params": [
+    {
+     "n": "cas",
+     "d": "Numéro du cas (visible dans /warns)",
+     "r": true
+    }
+   ],
+   "section": "moderation",
+   "perm": "Staff",
+   "module": "moderation"
+  },
+  {
+   "name": "warn",
+   "desc": "Avertit un membre",
+   "params": [
+    {
+     "n": "membre",
+     "d": "Membre à avertir",
+     "r": true
+    },
+    {
+     "n": "raison",
+     "d": "Motif (envoyé au membre en MP)",
+     "r": true
+    }
+   ],
+   "section": "moderation",
+   "perm": "Staff",
+   "module": "moderation"
+  },
+  {
+   "name": "warns",
+   "desc": "Liste les avertissements d’un membre",
+   "params": [
+    {
+     "n": "membre",
+     "d": "",
+     "r": true
+    }
+   ],
+   "section": "moderation",
+   "perm": "Staff",
+   "module": "moderation"
+  },
+  {
+   "name": "rank",
+   "desc": "Affiche ton niveau (ou celui d’un membre)",
+   "params": [
+    {
+     "n": "membre",
+     "d": "",
+     "r": false
+    }
+   ],
+   "section": "levels",
+   "perm": "Tout le monde",
+   "module": "levels"
+  },
+  {
+   "name": "top",
+   "desc": "Classement des 10 meilleurs niveaux",
+   "params": [],
+   "section": "levels",
+   "perm": "Tout le monde",
+   "module": "levels"
+  },
+  {
+   "name": "stats",
+   "desc": "Statistiques de messages et de vocal",
+   "params": [
+    {
+     "n": "membre",
+     "d": "Membre concerné (vide = tout le serveur)",
+     "r": false
+    },
+    {
+     "n": "jours",
+     "d": "Période du graphique",
+     "r": false
+    }
+   ],
+   "section": "stats",
+   "perm": "Tout le monde",
+   "module": "stats"
+  },
+  {
+   "name": "request close",
+   "desc": "Demande à l’auteur du ticket s’il accepte de le fermer",
+   "params": [
+    {
+     "n": "reason",
+     "d": "Raison de la demande (facultatif)",
+     "r": false
+    }
+   ],
+   "section": "tickets",
+   "perm": "Tout le monde",
+   "module": "tickets"
+  },
+  {
+   "name": ".nv",
+   "desc": "Affiche un bouton pour ouvrir la configuration (alternative à /config).",
+   "params": [],
+   "section": "config",
+   "perm": "Administrateurs",
+   "module": "",
+   "prefix": true
+  },
+  {
+   "name": "config",
+   "desc": "Configuration du bot (administrateurs)",
+   "params": [],
+   "section": "config",
+   "perm": "Administrateurs",
+   "module": ""
+  }
+ ],
+ "permissions": [
+  "kick members",
+  "ban members",
+  "manage channels",
+  "manage guild",
+  "add reactions",
+  "view audit log",
+  "read messages",
+  "send messages",
+  "manage messages",
+  "embed links",
+  "attach files",
+  "read message history",
+  "external emojis",
+  "manage roles",
+  "moderate members"
+ ]
+}
