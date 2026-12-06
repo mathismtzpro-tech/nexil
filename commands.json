@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "invite": {
   "permissions": 1099780451574,
   "scopes": "bot applications.commands"
@@ -24,6 +24,11 @@
    "id": "communaute",
    "name": "Communauté",
    "desc": "Niveaux (les statistiques se consultent avec /stats)"
+  },
+  {
+   "id": "perso",
+   "name": "Personnalisation",
+   "desc": "Logo et bannière du bot sur ton serveur"
   }
  ],
  "sections": [
@@ -294,6 +299,25 @@
     "rank",
     "top"
    ]
+  },
+  {
+   "id": "appearance",
+   "name": "Apparence",
+   "desc": "Ton logo et ta bannière sur le bot",
+   "cat": "perso",
+   "banner": "apparence",
+   "tags": [
+    "logo",
+    "bannière"
+   ],
+   "features": [
+    "Ton logo et ta bannière sur le bot, uniquement sur ton serveur",
+    "Envoi de l’image directement depuis Discord",
+    "Retour au logo de Nexil en un clic",
+    "La description du bot ne peut pas être modifiée",
+    "Les images sont envoyées à Discord, Nexil ne les conserve pas"
+   ],
+   "commands": []
   },
   {
    "id": "stats",
